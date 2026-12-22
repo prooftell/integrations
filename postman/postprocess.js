@@ -4,8 +4,8 @@
 // What it does: names and describes the collection; bearer auth at the collection from {{api_key}}; the variables
 // base_url, api_key and file_id; every request on {{base_url}}; request bodies and parameters from the spec's examples
 // (the sandbox's documented inputs); the spec's response examples as saved examples; the requests in three folders in
-// the spec's order; one test on every request (a 2xx, or the error's code and message); no generated ids, so that an
-// unchanged spec yields an unchanged file.
+// the spec's order; one test on every request (a 2xx, or the error's code and message); the spec's own lists and schemas,
+// named in its descriptions, as links to the reference; no generated ids, so that an unchanged spec yields an unchanged file.
 'use strict';
 const fs = require('fs');
 
@@ -216,7 +216,19 @@ const collection = {
   ],
 };
 
-const json = JSON.stringify(collection, null, 2).replace(/\]\(#schema-/g, `](${DOCS}#schema-`) + '\n';
+// The spec's lists (`x-errors`…) and schemas are the reference's tables and answers: the words and anchors its page uses.
+const LINKS = {
+  'x-levels': ['levels', 'levels'],
+  'x-errors': ['the list of errors', 'errors'],
+  'x-reasons': ['the list of reasons', 'reasons'],
+  'x-test-inputs': ['the list of test inputs', 'sandbox'],
+  PhoneBaseResult: ['the phone answer’s fields', 'answer-phone'],
+  PhoneResult: ['the phone answer', 'answer-phone'],
+  EmailVerification: ['the email answer’s fields', 'answer-email'],
+  IpIntelligence: ['the IP answer’s fields', 'answer-ip'],
+};
+const json = JSON.stringify(collection, null, 2).replace(/`(x-[a-z-]+|[A-Z]\w+)`/g, (all, name) => (LINKS[name] ? `[${LINKS[name][0]}](${DOCS}#${LINKS[name][1]})` : all)) + '\n';
+if (/`x-[a-z]/.test(json)) throw new Error('a list of the spec is named without a link: add it to LINKS');
 fs.writeFileSync(outPath, json);
 const n = folders.reduce((a, f) => a + f.item.length, 0);
 const ex = folders.reduce((a, f) => a + f.item.reduce((b, i) => b + i.response.length, 0), 0);

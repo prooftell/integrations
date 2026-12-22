@@ -15,8 +15,8 @@ the spec's response examples as saved examples. One test on every request: a 2xx
    Integrations), named after this platform (Postman). A `pt_test_` key is the free sandbox: simulated, deterministic
    answers. A `pt_live_` key spends the account's balance. Leave `base_url` as it is.
 3. Send "Your account's balance" in Pricing and balance: a 200 proves the key. Then the Checks: each body holds the
-   sandbox's documented input (`+447700900123`, `jane@example.com`, `203.0.113.66`; the assessment sends the number, the
-   address and `203.0.113.1`).
+   sandbox's documented input (`+447700900123`, `jane@example.com`, `203.0.113.66`; the assessment sends a VoIP number, a
+   disposable address and a Tor exit node, and answers a deny at 95).
 4. The Files folder needs a live key (the sandbox answers 501). "Start a file job" stores the new file's id in the
    collection variable `file_id`, which the other Files requests use; the upload itself is a PUT of the file to the
    answer's `upload_url` with its `headers`, outside the collection; then "The signed upload landed", "Run the file" and

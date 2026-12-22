@@ -135,5 +135,5 @@
   { "name": "ruleset", "type": "text", "label": "Rule set version" },
   { "name": "cost", "type": "text", "label": "Cost (USD)" },
   { "name": "currency", "type": "text", "label": "Currency" },
-  { "name": "createdAt", "type": "date", "label": "Created at" }
+  { "name": "created_at", "type": "date", "label": "Created at" }
 ]
