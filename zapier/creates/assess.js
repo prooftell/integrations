@@ -16,9 +16,9 @@ const perform = async (z, bundle) => {
     url: url('/v1/assess'),
     body: input,
   });
-  // The api answers createdAt; Zapier's review (2026-11-17) asks for snake_case output fields, as the trigger's.
+  // The api's older answer says createdAt, its contract created_at (D230): the output is created_at from either.
   const { createdAt, ...rest } = response.data;
-  return { ...rest, created_at: createdAt };
+  return { ...rest, created_at: rest.created_at ?? createdAt };
 };
 
 // The spec's example: the sandbox's answer for +447700900123, jane@example.com and 203.0.113.1, a geo mismatch.

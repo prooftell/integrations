@@ -136,7 +136,7 @@ describeSandbox('Assess the risk of an identity', () => {
     expect(result.signals.email.result.result).toBe('deliverable');
     expect(result.signals.ip.result.is_tor).toBe(false);
     expect(result.mode).toBe('test');
-    // snake_case like every other field (Zapier's review, 2026-11-17); the api's createdAt is renamed.
+    // snake_case like every other field (Zapier's review, 2026-11-17), whichever name the api sends (D230).
     expect(result.created_at).toMatch(/^\d{4}-\d{2}-\d{2}T/);
     expect(result.createdAt).toBeUndefined();
     expect(result.cost).toBe('0.000000');
@@ -166,5 +166,19 @@ describeSandbox('Assess the risk of an identity', () => {
       expect(message).toBe('Give at least one of a phone number, an email address and an IP address.');
       expect(status).toBe(400);
     }
+  });
+});
+
+// Both of the api's shapes, without the network: the date never goes missing while one replaces the other (D230).
+describe('The assessment’s created_at', () => {
+  const at = '2026-12-22T19:00:00Z';
+  const perform = App.creates.risk_assessment.operation.perform;
+  const answered = (data) => perform({ request: async () => ({ data }) }, { inputData: { ip: '203.0.113.1' } });
+
+  it.each([
+    ['createdAt', { id: 'asm_1', createdAt: at }],
+    ['created_at', { id: 'asm_1', created_at: at }],
+  ])('is filled when the api says %s', async (_name, data) => {
+    expect(await answered(data)).toEqual({ id: 'asm_1', created_at: at });
   });
 });
