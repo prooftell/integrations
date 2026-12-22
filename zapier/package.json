@@ -1,6 +1,6 @@
 {
   "name": "prooftell-zapier",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "ProofTell for Zapier: look up a phone number, verify an email address, look up an IP address, assess the risk of an identity.",
   "main": "index.js",
   "private": true,
