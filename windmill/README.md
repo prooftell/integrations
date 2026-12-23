@@ -20,9 +20,10 @@ check needs and what to top up), so the flow's error handler or retry takes it.
 
 1. Create a key in the ProofTell dashboard (Developers → Integrations), named Windmill. A `pt_test_` key is the free
    sandbox: simulated, deterministic answers. A `pt_live_` key spends the account's balance.
-2. The resource type: from the Hub, once it is approved there; until then Resources → Resource types → Add a
-   resource type, named `prooftell`, with the schema of `resource-type.json`. Then Resources → Add a resource of type
-   `prooftell` with the key (keep the key itself in a secret variable and reference it).
+2. The resource type: from the Hub, once it is approved there; until then, as a workspace admin, Resources →
+   Add resource type: turn on "disable c_ prefix" (the scripts look for `prooftell`, not `c_prooftell`), the name
+   `prooftell`, then the JSON editor with the schema of `resource-type.json`. Then Resources → Add resource →
+   `prooftell` with the key, left on Secret: Windmill keeps it in a secret variable.
 3. The scripts: from the Hub, or a new Bun script with a file's content pasted. Pick the resource in the script's
    `prooftell` input; the other inputs come from the flow.
 

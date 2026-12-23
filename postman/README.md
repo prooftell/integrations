@@ -43,7 +43,7 @@ the diff of the collection before committing: the generator's output is the arti
 3. `prooftell.postman_collection.json` imported into it by its link,
    https://raw.githubusercontent.com/prooftell/integrations/main/postman/prooftell.postman_collection.json; the
    collection's `api_key` variable stays empty (the public copy must hold no key: Postman shows collection variables to
-   every viewer). After a rebuild, the public copy is replaced the same way (Import, replace).
+   every viewer). After a rebuild, the public copy is replaced the same way (Import, the link, Enter, Replace; the collection's own URL changes, the workspace's does not).
 4. A public workspace is the publication: it appears on the Postman API Network once Postman's Secret Scanner has
    passed it.
 5. The link back: the workspace's URL (`https://www.postman.com/<team>/workspace/prooftell`) goes into
