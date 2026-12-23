@@ -47,7 +47,8 @@ integration `prooftell`, the field `api_key` of `resource-type.json`, required),
 action's name, integration `prooftell`, the file's header comment as the description, language Bun, the file's content).
 Submitting licenses the code under MIT-0 (no attribution), and the author shown is the signed-in account. Once listed,
 the site's Windmill steps may name the Hub. Windmill's team approves each before it shows
-in every workspace; a change is a new version of the script there.
+in every workspace: until then a script opens by its direct link and is absent from
+https://hub.windmill.dev/integrations/prooftell. A change is a new version of the script there (Edit, on its page).
 
 ## Resources
 
