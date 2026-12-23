@@ -20,10 +20,11 @@ The connector is submitted as an independent-publisher connector: a PR against t
 ## The package and the screenshots
 
 Every independent-publisher PR now carries, besides the three files, a `package.zip` that Microsoft's validator
-accepts, and the screenshots. Both need a Power Platform environment; so does `paconn login`. The account Adil creates
-for it: a work or school account on the Power Apps Developer Plan (free, with its own developer environment:
-powerapps.microsoft.com/developerplan), signed up with `support@prooftell.com` — a personal Microsoft account is
-refused. The steps, in that environment:
+accepts, and the screenshots. Both need a Power Platform environment; so does `paconn login`. The account
+for it: a work or school account (a Microsoft 365 or Entra tenant; a personal Microsoft account is refused) with a
+**standard trial environment**, 30 days, with its Dataverse database (admin.powerplatform.microsoft.com, Manage,
+Environments, New, type Trial). The free Power Apps Developer Plan no longer gives one: since 2026-11-15 its sign-up creates no
+environment (learn.microsoft.com, "Important changes coming"). The steps, in that environment:
 
 1. **Solutions**, **New solution** (`ProofTell connector`, a publisher of ours), then in it **New**, **Automation**,
    **Custom connector**, **Import an OpenAPI file** with `apiDefinition.swagger.json`; in **Definition**, **Policies**,
