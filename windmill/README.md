@@ -42,9 +42,11 @@ environment only.
 
 ## Publishing on the Hub
 
-On https://hub.windmill.dev, signed in: the resource type first (name `prooftell`, integration ProofTell, the schema
-of `resource-type.json`), then a script per file (its summary the action's name, integration ProofTell, the file's
-header comment as the description, language Bun, the file's content). Windmill's team approves each before it shows
+On https://hub.windmill.dev, signed in, the + menu: the resource type first (name `prooftell`, display name ProofTell,
+integration `prooftell`, the field `api_key` of `resource-type.json`, required), then a script per file (its summary the
+action's name, integration `prooftell`, the file's header comment as the description, language Bun, the file's content).
+Submitting licenses the code under MIT-0 (no attribution), and the author shown is the signed-in account. Once listed,
+the site's Windmill steps may name the Hub. Windmill's team approves each before it shows
 in every workspace; a change is a new version of the script there.
 
 ## Resources
