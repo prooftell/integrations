@@ -5,7 +5,7 @@ The Zapier integration, a zapier-platform-cli 19 app: `authentication.js` (an AP
 `{error: {code, message}}` shown as it is after, a 429 left to Zapier to retry), four creates in `creates/`
 (a check runs and is charged, so none is a search), one polling trigger in `triggers/`, and the tests in
 `test/`. `lib/api.js` holds the base URL: `https://api.prooftell.com` as shipped, `PROOFTELL_API_BASE` for the
-tests. The directory copy is `LISTING.md`. The words everywhere follow the workspace's plan
+tests. The directory copy is `LISTING.md`, the Zap templates `TEMPLATES.md`. The words everywhere follow the workspace's plan
 (`plans/2026-10-31-integrations.md` §1): the brand is ProofTell, sentence case, no emoji, the levels' provider
 never named.
 
