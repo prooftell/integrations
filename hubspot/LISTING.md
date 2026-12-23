@@ -87,7 +87,7 @@ Each with its scope groups, a description and an image (the screenshots above).
 
 | Feature | Scopes | Description |
 |---------|--------|-------------|
-| Four workflow actions | `automation`, `crm.objects.contacts.read` | Look up a phone number, Verify an email address, Look up an IP address and Assess the risk of an identity, as steps of any contact workflow; their outputs feed the next steps |
+| Four workflow actions (Professional and Enterprise accounts) | `automation` (optional), `crm.objects.contacts.read` | Look up a phone number, Verify an email address, Look up an IP address and Assess the risk of an identity, as steps of any contact workflow; their outputs feed the next steps |
 | Check all contacts | `crm.objects.contacts.read`, `crm.objects.contacts.write`, `crm.schemas.contacts.read`, `crm.schemas.contacts.write` | Every contact with a phone or an email checked in one ProofTell file, the results written back as ProofTell properties |
 | A free sandbox | — | A sandbox connection answers the actions with simulated results for the documented test inputs, at no cost |
 

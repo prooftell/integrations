@@ -28,15 +28,17 @@ const ENVIRONMENTS = {
   },
 }
 
-// The api's HubSpotOAuth.SCOPES, the same list: HubSpot refuses a consent page that leaves a required one out.
+// The api's HubSpotOAuth.SCOPES and OPTIONAL_SCOPES, the same lists: HubSpot refuses a consent page that leaves a
+// required one out. `automation` (the workflow actions) exists on HubSpot's Professional and Enterprise plans only:
+// optional, it is dropped for the others, which can then install the app and check all their contacts.
 const SCOPES = [
   'oauth',
   'crm.objects.contacts.read',
   'crm.objects.contacts.write',
   'crm.schemas.contacts.read',
   'crm.schemas.contacts.write',
-  'automation',
 ]
+const OPTIONAL_SCOPES = ['automation']
 
 const text = (name) => ({ typeDefinition: { name, type: 'string', fieldType: 'text' } })
 const number = (name) => ({ typeDefinition: { name, type: 'number', fieldType: 'number' } })
@@ -234,7 +236,7 @@ function app(env) {
         'ProofTell checks the people in your CRM: a phone number, an email address and an IP address, one at a time from a workflow or scored together as one risk score. Connect your HubSpot account to a ProofTell organization; each check is charged to its balance, and its sandbox is free.',
       logo: '/app/app-logo.png',
       distribution: env.distribution,
-      auth: { type: 'oauth', redirectUrls: env.redirectUrls, requiredScopes: SCOPES, optionalScopes: [], conditionallyRequiredScopes: [] },
+      auth: { type: 'oauth', redirectUrls: env.redirectUrls, requiredScopes: SCOPES, optionalScopes: OPTIONAL_SCOPES, conditionallyRequiredScopes: [] },
       // The app has no card or page in HubSpot: nothing of ours is fetched or framed there.
       permittedUrls: { fetch: [], iframe: [], img: [] },
       support: {

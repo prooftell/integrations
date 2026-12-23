@@ -1,0 +1,42 @@
+{
+  "name": "prooftell",
+  "description": "ProofTell for Attio: phone, email and IP checks and a risk score as workflow steps, and a check of the selected people.",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "scripts": {
+    "attio": "attio",
+    "dev": "attio dev",
+    "build": "attio build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test test/*.test.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix"
+  },
+  "devDependencies": {
+    "@eslint/compat": "^2.1.1",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.0.4",
+    "@types/react": "19.2.14",
+    "eslint": "^10.11.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.70.1"
+  },
+  "dependencies": {
+    "attio": "1.1.15",
+    "react": "19.2.4",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "eslint-plugin-react": {
+      "eslint": "$eslint"
+    }
+  }
+}

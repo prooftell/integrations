@@ -17,10 +17,11 @@
         "crm.objects.contacts.read",
         "crm.objects.contacts.write",
         "crm.schemas.contacts.read",
-        "crm.schemas.contacts.write",
+        "crm.schemas.contacts.write"
+      ],
+      "optionalScopes": [
         "automation"
       ],
-      "optionalScopes": [],
       "conditionallyRequiredScopes": []
     },
     "permittedUrls": {

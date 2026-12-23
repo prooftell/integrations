@@ -15,7 +15,9 @@ There are two, generated from one definition, because an action has one URL:
 `scripts/build.mjs` writes both: the app (`src/app/app-hsmeta.json`: OAuth, the scopes, support), the four actions
 (`src/app/workflow-actions/<check>-hsmeta.json`: inputs, outputs, the error sentences) and the logo (Zapier's
 `assets/logo-512.png`). Never edit `projects/` by hand: change `scripts/build.mjs`, run `node scripts/build.mjs`,
-commit both. The scopes are the api's `HubSpotOAuth.SCOPES`; the action names, inputs and outputs are the
+commit both. The scopes are the api's `HubSpotOAuth.SCOPES`, and `OPTIONAL_SCOPES` the workflows' one (`automation`), which
+HubSpot grants only to Professional and Enterprise accounts and drops for the others: they connect and check their
+contacts, without the actions (D238). The project and the api name the same scopes, so they are released together; the action names, inputs and outputs are the
 connectors' surface (`../CLAUDE.md`) and the api's `CrmChecks`; each `prooftell_error` code the api answers has its
 sentence in the actions' execution rules.
 
@@ -54,3 +56,6 @@ allowlisted to the test account in the project's settings. The marketplace listi
 what must stand before the submission — three active installs by unaffiliated accounts, every URL live, the setup
 guide (`/integrations#hubspot`) among them; the icon is `assets/listing-icon-800.png` (`scripts/icon.cjs`). The
 initial review takes up to ten business days (D190).
+
+HubSpot replaces the broad scopes with granular ones: it migrates the apps by itself on 2027-09-14; until then its app
+page offers the migration.

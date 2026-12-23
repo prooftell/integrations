@@ -18,4 +18,5 @@ re-published and reviewed: the workspace's `RUNBOOK.md` → Integrations; why: `
 | `activepieces/` | The Activepieces piece | `activepieces/activepieces` by PR |
 | `windmill/` | The Windmill resource type and scripts | Windmill's Hub |
 | `postman/` | The Postman collection, generated from the api's OpenAPI | Postman's API Network |
+| `attio/` | The Attio app (App SDK): four workflow steps, and a check of the selected people saved on them | Attio's App Store |
 | `hubspot/` | The HubSpot app, two developer projects (production, staging) generated from one definition: OAuth and four workflow actions on ProofTell's own backend | HubSpot's marketplace |
