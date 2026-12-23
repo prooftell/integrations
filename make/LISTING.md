@@ -1,7 +1,7 @@
 # The Make listing
 
-What goes into the app's page in Make and into the partner form at https://f.make.com/submit-your-app once the
-invite link exists. The words follow the plan (`plans/2026-10-31-integrations.md` §1) and the voice of the design
+What goes into the app's page in Make and into its review, on hold (D237; `README.md` says what the review takes, the
+partner form it was written for being closed). The words follow the plan (`plans/2026-10-31-integrations.md` §1) and the voice of the design
 system.
 
 | Field | Value |

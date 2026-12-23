@@ -153,12 +153,16 @@ organization installs the app by, in a browser: the API's "Accept App Invite" re
 "Organization-bound request can't be used outside of the Organization Context"), and the author's own
 organization needed no install — a connection and a scenario on the app worked there at once.
 
-The invite link is on the site's and the dashboard's integration pages. What remains, Adil's part: Make's partner
-programme. First the Make Partnership Agreement, signed on the support@prooftell.com account — the partner form
-requires an active one. Then the partner form at https://f.make.com/submit-your-app with `LISTING.md`, the invite
-link and the logo. Make's business review takes 2–3 days; then the app is on Make's integrations page. ("Request
-review" on the app's page, the route to an approved app for every Maker, needs a universal module the app does not
-have: not this one.)
+The invite link is on the site's and the dashboard's integration pages, and stays the way in: **a listing is on hold**
+(D237). What it would take, read on 2026-12-23:
+
+- The partner form (https://f.make.com/submit-your-app) is closed. The route is now the app's own "Review (New)" tab
+  in Make (developers.make.com → App review → Request app review): the contacts, a logo, test scenarios covering every
+  module and one that fails, the categories, the declarations; once approved, the app is every Make user's.
+- That review requires a universal module, "Make an API call". The app has none and gets none (D237).
+- Editing a custom app is for paid plans since 2026-12-03, or for an account with an approved app
+  (https://stspg.io/l7spgsw6ky8s and Make's staff on its forum); ours is on Free, so every write answers SC423. Core is
+  $10.59 a month, billed monthly. Until then the assessment module shows the date under its old name (D230).
 
 A change is a file edited here, `node validate.js`, then `make-cli … set-section` with the file (way 3) or "Deploy
 to Make" (way 1, the manifest's origin and `idMapping` name the app); a published app's modules cannot be removed,
