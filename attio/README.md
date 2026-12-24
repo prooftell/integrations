@@ -48,10 +48,12 @@ needs a real terminal.
 2. There, the app `prooftell`: a workspace connection of type Secret (Attio gives it no help text: its field says only
    "Workspace Connection", so the listing and the site say to paste the ProofTell key), and two scopes, Records and Object
    configuration, both Read-write.
-3. `npx attio version create` uploads a version; workspaces that installed from a private link move to it by themselves.
+3. `npx attio version create` uploads a version; workspaces that installed from a private link move to it
+   by themselves, within a minute.
    A private link (the console → the app → ⋮ → Share privately) needs no review and serves 25 workspaces in all, but
    **it ends after two days** (the `exp` in its code; Attio's docs do not say so), so it is never published: the pages
-   ask people to write to support@prooftell.com, and each one gets a fresh link.
+   ask people to write to support@prooftell.com, and each one gets a fresh link (D239). To see an install as a customer
+   does: the workspace `prooftell-install-test`, which never ran `attio dev` and holds no key.
 4. **Publish app** in the console with `LISTING.md`; Attio aims to answer within a week. It asks for a walkthrough
    video and three to seven designed images, 2960 × 1848, no raw screenshots. The test workspace's six fields were made
    under their first titles ("ProofTell: phone valid"): rename them as in `src/lib/people.ts` before the images.
