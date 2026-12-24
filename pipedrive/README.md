@@ -34,7 +34,10 @@ connection only when it is refused.
 1. The form is filled in as `LISTING.md` says; the draft can be installed in our own account only ("Install and test").
 2. Before the review: the callback and the action's address are production's, the api and the dashboard are deployed there
    with the app's client id and secret, and an install, a check, a disconnection and an uninstall are proven.
-   All true of the draft today.
-3. **Send to review** locks every field until the answer. Pipedrive installs the app and may ask for changes.
+   All were true of the draft sent.
+3. **Send to review** locks every field until the answer (sent on 2026-12-24). Pipedrive emails the contact, and starts once
+   the link in that email is opened. It gives no delay and says reviews take longer at the moment; a person or an AI agent
+   tests the app with the test account, so its password and balance stay as they are. A rejection comes by email with its
+   reasons, and the app can be sent again. To ask for a person: the address on its "App approval process" page.
 4. Once approved the app is "Unpublished" until **Publish**. Then the pages link to its listing in place of "ask us for
    the link".
