@@ -60,7 +60,7 @@ the documented test inputs, so a workflow can be built before it spends anything
 
 | ProofTell | HubSpot | Direction | Description |
 |-----------|---------|-----------|-------------|
-| Check results | Contacts | Both | The workflow actions take a contact's phone, email or IP address and return the result. Check all contacts reads the contacts' phone, mobile phone and email; writing the results back sets the ProofTell properties (phone valid, E.164, line type, country, current carrier, ported, fraud score, risk level, email result, verdict, reason, checked on), in a property group ProofTell created the first time |
+| Check results | Contacts | Both | The workflow actions take a contact's phone, email or IP address and return the result. Check all contacts reads the contacts' phone, mobile phone and email; writing the results back sets the ProofTell properties (phone valid, E.164, line type, country, current carrier, ported, on the network, fraud score, risk level, email result, verdict, reason, checked on), in a property group ProofTell created the first time |
 
 **HubSpot features your app works with:** Workflows; Contacts; Contact properties.
 
