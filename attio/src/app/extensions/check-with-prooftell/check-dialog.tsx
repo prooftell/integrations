@@ -21,7 +21,7 @@ export function CheckDialog({
     return (
         <Form onSubmit={onConfirm}>
             <TextBlock>
-                {`${people(selection.ids.length)} selected. The first phone number and the first email address of each are checked, and the results are saved on the person.`}
+                {`${people(selection.ids.length)} selected. The first phone number and the first email address of each are sent to ProofTell to be checked, and the results are saved on the person.`}
             </TextBlock>
             <Checkbox name="phone" label={`Phone numbers (${selection.phones})`} />
             <Checkbox name="email" label={`Email addresses (${selection.emails})`} />

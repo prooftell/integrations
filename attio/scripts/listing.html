@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- The source of the listing's pictures, assets/listing-1.png to listing-4.png (scripts/listing.cjs renders them).
+     Attio's screens are redrawn, never captured: raw screenshots are refused. The people are made up; every result is a
+     value the app saves or a step returns, and the assessment is the sandbox's own answer. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: Geist; src: url('../../../design/system/fonts/Geist-Variable.woff2') format('woff2'); font-weight: 100 900; }
+      @font-face { font-family: 'Geist Mono'; src: url('../../../design/system/fonts/GeistMono-Variable.woff2') format('woff2'); font-weight: 100 900; }
+      * { box-sizing: border-box; margin: 0; }
+      body { background: #0e1530; font-family: Geist, sans-serif; -webkit-font-smoothing: antialiased; }
+      .scene { position: relative; width: 1480px; height: 924px; overflow: hidden; background: #0e1530; color: #fff; }
+      .shape { position: absolute; }
+      .brand { position: absolute; height: 34px; }
+      h1 { font-size: 66px; line-height: 68px; font-weight: 650; letter-spacing: -0.038em; }
+      .lead { margin-top: 22px; font-size: 23px; line-height: 33px; color: #a6b0c6; }
+      svg.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+      /* Attio's window */
+      .win { position: absolute; background: #fff; color: #1b1d21; border-radius: 14px; overflow: hidden; display: flex; box-shadow: 0 30px 80px rgba(3, 7, 24, 0.55); font-size: 14.5px; letter-spacing: -0.005em; }
+      .side { width: 188px; flex: none; background: #fbfbfb; border-right: 1px solid #ececee; padding: 16px 10px; display: flex; flex-direction: column; gap: 2px; }
+      .side .ws { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15.5px; padding: 0 6px 14px; }
+      .side .ws b { width: 24px; height: 24px; border-radius: 7px; background: #1b1d21; color: #fff; display: grid; place-items: center; font-size: 13px; }
+      .side .n { display: flex; align-items: center; gap: 9px; height: 31px; padding: 0 8px; border-radius: 7px; color: #33363c; font-weight: 500; }
+      .side .n svg { color: #6d7178; }
+      .side .n.on { background: #eeeff1; }
+      .side .h { color: #8b8f97; font-size: 13px; padding: 14px 8px 5px; }
+      .sq { width: 18px; height: 18px; border-radius: 5px; background: #266df0; color: #fff; display: grid; place-items: center; flex: none; }
+      .sq svg.i { width: 12px; height: 12px; color: #fff !important; }
+      .main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+      .bar { height: 50px; flex: none; border-bottom: 1px solid #ececee; display: flex; align-items: center; gap: 10px; padding: 0 18px; font-weight: 550; }
+      .bar .r { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+      .btn { height: 31px; padding: 0 12px; border: 1px solid #e2e3e6; border-radius: 8px; display: inline-flex; align-items: center; gap: 7px; font-weight: 500; background: #fff; white-space: nowrap; }
+      .btn.p { background: #266df0; border-color: #266df0; color: #fff; }
+
+      table { border-collapse: collapse; table-layout: fixed; width: 100%; }
+      th, td { height: 43px; padding: 0 13px; text-align: left; border-right: 1px solid #f0f0f2; border-bottom: 1px solid #f0f0f2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 450; }
+      th { color: #5c6068; font-weight: 500; background: #fcfcfd; }
+      th span { display: flex; align-items: center; gap: 8px; }
+      th svg.i { width: 15px; height: 15px; color: #8b8f97; }
+      td .who { display: flex; align-items: center; gap: 10px; font-weight: 550; }
+      .av { width: 23px; height: 23px; border-radius: 50%; display: grid; place-items: center; font-size: 10.5px; font-weight: 600; color: #fff; flex: none; }
+      td.l { color: #266df0; }
+      .cb { width: 17px; height: 17px; border-radius: 5px; background: #266df0; color: #fff; display: grid; place-items: center; flex: none; }
+      .cb svg.i { width: 12px; height: 12px; stroke-width: 3; }
+
+      /* Workflow canvas */
+      .canvas { position: relative; flex: 1; background: #fbfbfb radial-gradient(#dfe0e4 1px, transparent 1.2px) 0 0 / 15px 15px; }
+      .node { position: absolute; width: 226px; background: #fff; border: 1px solid #e2e3e6; border-radius: 11px; padding: 13px 14px; box-shadow: 0 1px 3px rgba(20, 22, 28, 0.06); }
+      .node .t { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; white-space: nowrap; }
+      .node .d { margin-top: 7px; color: #7b7f87; font-size: 13.5px; white-space: nowrap; }
+      .node.on { border: 1.5px solid #266df0; box-shadow: 0 0 0 4px rgba(38, 109, 240, 0.12); }
+      .ico { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; flex: none; background: #e8effe; color: #266df0; }
+      .ico svg.i { width: 14px; height: 14px; }
+      .mark { height: 19px; flex: none; }
+      .tag { position: absolute; font-size: 13px; font-weight: 550; padding: 3px 9px; border-radius: 7px; display: inline-flex; gap: 6px; align-items: center; }
+      .tag svg.i { width: 13px; height: 13px; stroke-width: 2.6; }
+      .wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+      .dialog { position: absolute; background: #fff; color: #1b1d21; border-radius: 16px; box-shadow: 0 34px 90px rgba(10, 14, 32, 0.34), 0 0 0 1px rgba(20, 22, 28, 0.07); }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute"><!--ICONS--></svg>
+    <!--SCENES-->
+  </body>
+</html>
