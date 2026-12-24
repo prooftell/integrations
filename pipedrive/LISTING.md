@@ -123,7 +123,7 @@ To stop, disconnect the company in ProofTell under Developers → Integrations, 
 ## The review's video
 
 Filmed in production on 2026-12-24 with the root's `tools/film.cjs`: 2 min 49 s, in English, with captions and no voice, the waits cut.
-`assets/walkthrough.mp4`, kept on the Mac and out of this public repo. Pipedrive asks to
+`assets/walkthrough.mp4`, kept on the Mac and out of this public repo, and unlisted on YouTube (the link is in the root's plan). Pipedrive asks to
 see the permissions explained, the installation, the key functions and the uninstallation. The people are made up.
 
 | # | On screen | Caption |
