@@ -113,7 +113,7 @@ To stop, disconnect the company in ProofTell under Developers → Integrations, 
 
 | Field | Value |
 | --- | --- |
-| Main contact email | The account's owner gives it; after **Send to review**, Pipedrive writes to it, and the review starts once its link is opened; the answer arrives there too |
+| Main contact email | The account's owner gives it; Pipedrive's receipt, its questions and its answer arrive there |
 | Use case (350) | Sales teams lose time on numbers that don't work and emails that bounce. ProofTell checks the phones and emails of the people they select in Pipedrive, or of all of them, and saves the result on each person: valid or not, line type, deliverable or not, and why. They then filter on it and contact the people they can reach. |
 | Test credentials (350) | Demo account: sign in at https://app.prooftell.com with *email*, password: *password*. It has a balance, so checks run for real. Install the app, choose the organization "Pipedrive review", then Connect Pipedrive. In Pipedrive: Contacts → People, tick people, ⋯ → Check with ProofTell. (Both go in the form only, never in this public repo.) |
 | Installation flow recording | The link of the video below, unlisted |
