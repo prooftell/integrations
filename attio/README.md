@@ -56,10 +56,12 @@ needs a real terminal.
    ask people to write to support@prooftell.com, and each one gets a fresh link (D239). To see an install as a customer
    does: the workspace `prooftell-install-test`, which never ran `attio dev`; it holds the sandbox key named
    "Attio video" and six made-up people (uninstalling the app removes the key).
-4. **Publish app** in the console, which asks for the review; Attio aims to answer within a week. The draft is saved
-   there from `LISTING.md`, with its four pictures (`assets/listing-1.png` to `-4.png`, rendered by `scripts/listing.cjs`:
-   Attio takes three to seven, 2960 × 1848, designed, no raw screenshots). A picture's slot in the console takes a file
-   only after a click on its "+".
-   The walkthrough video Attio asks for (install, connection, every feature) is `assets/walkthrough.mp4`, two and a half
-   minutes, kept on Adil's Mac and out of this public repo; the root's `tools/film.cjs` films such a page. Attio's docs
-   do not say where the video goes: expect the question after **Publish app**.
+4. **Publish app** in the console asks for the review of the current version (1.2, in review since 2026-12-24; Attio
+   aims to answer within a week; "Cancel review" is on the Versions tab). The listing is what `LISTING.md` says, with its
+   four pictures (`assets/listing-1.png` to `-4.png`, rendered by `scripts/listing.cjs`: Attio takes three to seven,
+   2960 × 1848, designed, no raw screenshots). A picture's slot in the console takes a file only after a click on its "+".
+   The dialog takes a link to a walkthrough video (Loom, YouTube, Vimeo or any public link: install, connection, every
+   feature; a marketing video is refused). Ours is `assets/walkthrough.mp4`, kept on Adil's Mac and out of this public
+   repo, and unlisted on YouTube (the link is in the root's plan); the root's `tools/film.cjs` films such a page.
+5. **Once approved**: the listing's link replaces "ask us for a link" on both pages (`../../web/src/data/integrations.ts`,
+   `../../app/src/lib/integrations.ts`, D239); the unlisted video and the sandbox key "Attio video" can go.
