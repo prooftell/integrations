@@ -141,5 +141,5 @@ see the permissions explained, the installation, the key functions and the unins
 | 12 | The people's list with ProofTell columns | Only ProofTell's own fields were written |
 | 13 | Developers → Integrations, Disconnect, confirm | Disconnecting in ProofTell ends our access at once |
 | 14 | Pipedrive's installed apps, without ProofTell | Pipedrive no longer lists the app |
-| 15 | Installed again, then Uninstall in Pipedrive | Uninstalling in Pipedrive works too |
+| 15 | Installed again, then Tools and apps → Installed apps → ProofTell for Pipedrive → Uninstall | Uninstalling in Pipedrive works too |
 | 16 | Developers → Integrations, no Pipedrive | ProofTell hears of it and ends the connection. The results stay on your people |
