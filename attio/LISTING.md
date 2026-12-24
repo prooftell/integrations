@@ -37,7 +37,11 @@ Each check is charged from your ProofTell balance. The sandbox is free: it answe
 
 Create a key in the ProofTell dashboard (Developers → Integrations), named after this platform. A `pt_test_` key is the
 free sandbox: simulated, deterministic answers. A `pt_live_` key spends the account's balance. In Attio, install
-ProofTell and paste the key when it asks for the connection. One key serves the whole workspace.
+ProofTell, then in Settings → Apps & integrations → ProofTell paste the key as the Workspace Connection. One key serves
+the whole workspace.
+
+In a workflow, put a condition before a ProofTell step where a person may have no phone number or email address: Attio
+stops a run that hands a step an empty value.
 
 ## Why each scope
 
