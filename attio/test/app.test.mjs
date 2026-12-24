@@ -90,6 +90,19 @@ test("a refusal keeps the API's message; only an unrun check is retryable", asyn
     assert.equal(stepError(lost).retryable, false, "a lost answer may have been charged")
 })
 
+test("a phone level that did not answer says why; one that did says nothing", () => {
+    const missing = (level, line) =>
+        api.phoneFields({valid: true, level, signals: {line_type: {status: "ok"}, [level]: line}})
+            .level_missing
+    assert.equal(
+        missing("fraud_score", {status: "unavailable", reason: "not_offered"}),
+        "not_offered"
+    )
+    assert.equal(missing("line_status", {status: "unavailable"}), "unavailable")
+    assert.equal(missing("fraud_score", {status: "ok"}), undefined)
+    assert.equal(api.phoneFields({valid: false}).level_missing, undefined)
+})
+
 test("each person's first number and address are checked and saved; one with neither is left alone", async () => {
     const {calls, send} = fakes(
         [
@@ -186,6 +199,35 @@ test("results Attio does not take are counted, not lost in silence", async () =>
     })
     const totals = await people.checkPeople(keys, ["a"], both, send, {wait: noWait})
     assert.deepEqual([totals.saved, totals.notSaved], [0, 1])
+    assert.ok(totals.stopped, "no more checks are charged when Attio saves nothing")
+})
+
+test("an archived field is left out of the save, and a check with no field left is not run", async () => {
+    const {calls, send} = fakes([person("a", "+447700900123")], () =>
+        answer(200, {valid: true, line_type: "mobile", country_code: "GB"})
+    )
+    const fields = await people.prepareFields("t", async (url, init) => {
+        assert.equal(init.method, "GET", "an archived field is not added again")
+        return answer(200, {
+            data: people.FIELDS.map(({slug}) => ({
+                api_slug: slug,
+                is_archived: slug === "prooftell_phone_country" || slug.includes("_email_"),
+            })),
+        })
+    })
+    assert.deepEqual(people.savable(both, fields), {phone: true, email: false})
+    assert.deepEqual(people.savable(both, []), {phone: false, email: false})
+    const totals = await people.checkPeople(keys, ["a"], both, send, {
+        day: "2026-12-24",
+        wait: noWait,
+        fields,
+    })
+    assert.equal(totals.saved, 1)
+    assert.deepEqual(calls.find((c) => c.method === "PATCH").body.data.values, {
+        prooftell_phone_valid: "Yes",
+        prooftell_phone_line_type: "mobile",
+        prooftell_checked_on: "2026-12-24",
+    })
 })
 
 test("the last toast never says a person was not checked when the group may have been charged", () => {
@@ -193,6 +235,11 @@ test("the last toast never says a person was not checked when the group may have
     assert.equal(summary(totals, 0), "Results saved on 10 people. 1 person had nothing to check.")
     assert.match(summary(totals, 10, "group"), /10 people left\..*may have run and been charged/)
     assert.match(summary(totals, 10, "fields"), /Nothing was checked/)
+    assert.match(summary(totals, 10, "archived"), /Nothing was checked.*archived/)
+    assert.match(
+        summary(totals, 0, undefined, {phone: false, email: true}),
+        /Email addresses were not checked/
+    )
     assert.match(
         summary({...totals, stopped: "The balance is too low."}, 5),
         /5 people left\. The balance/

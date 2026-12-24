@@ -10,9 +10,22 @@ our API. One connection per workspace, a ProofTell key, live or sandbox.
 - **Check with ProofTell** on selected people (`src/app/extensions/check-with-prooftell/`): the dialog says how many
   phone numbers and email addresses will be checked and that each is charged, then the run goes ten people at a time
   (Attio ends a server function after 30 seconds) and saves the results on each person. Up to 1,000 people a run.
-  Closing the page stops it; what was saved stays.
+  Closing the page stops it; what was saved stays. The run stops at once when Attio saves nothing, so nothing more is
+  charged.
 - **Six fields on people**, added at the first run (`src/lib/people.ts`): phone valid, line type, phone country, email
-  result, email reason, checked on. Never rename a slug.
+  result, email reason, checked on. Never rename a slug. A title starts with what the field holds: Attio cuts it short. A
+  workspace may archive one: Attio refuses a whole save that names an archived field, so the run leaves it out, and
+  does not run a check none of whose fields is left.
+
+How Attio's workflows treat a step, seen in the test workspace:
+
+- A person's phone numbers and email addresses are lists: Attio warns in the editor and gives the step the first.
+- An empty value fails the run before our code is called, "Continue on error" or not: a workflow over people who may
+  have no number needs a condition before the step (to say in the setup guide).
+- A step that ran costs one of Attio's own credits; a refused one costs none.
+- A result with no value is not shown, so "Why the level is missing" says why a phone level did not answer
+  (`not_offered` in production for the levels above the line type).
+- Attio refuses the UK's and France's numbers kept for drama (+447700900123): try the sandbox with +1 202 555 01xx.
 
 A block's, an extension's and an output's id never change once the app is published.
 
@@ -38,4 +51,5 @@ needs a real terminal.
 3. `npx attio version create`; the private invite link serves up to 25 workspaces with no review: prove the four steps
    and the people action there, then put the app on the pages (D189).
 4. **Publish app** in the console with `LISTING.md`; Attio aims to answer within a week. It asks for a walkthrough
-   video and three to seven designed images, 2960 × 1848, no raw screenshots.
+   video and three to seven designed images, 2960 × 1848, no raw screenshots. The test workspace's six fields were made
+   under their first titles ("ProofTell: phone valid"): rename them as in `src/lib/people.ts` before the images.

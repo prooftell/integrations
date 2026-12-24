@@ -23,21 +23,22 @@ export type Totals = {
     failed: number
     /** People checked, whose results Attio did not take. */
     notSaved: number
-    /** Set when the run cannot go on: the key, the balance or the organization. */
+    /** Set when the run cannot go on: the key, the balance, the organization, or an Attio that saves nothing. */
     stopped?: string
 }
 
 /**
  * The fields the app adds to people. Their slugs are HubSpot's property names; never rename one. The email's is the
  * API's `verdict` (deliverable, undeliverable, risky, unknown), which reads better than its `result` (hardbounce, …).
+ * A title starts with what the field holds: Attio cuts it after some fifteen characters.
  */
 export const FIELDS = [
-    {slug: "prooftell_phone_valid", title: "ProofTell: phone valid", type: "text"},
-    {slug: "prooftell_phone_line_type", title: "ProofTell: line type", type: "text"},
-    {slug: "prooftell_phone_country", title: "ProofTell: phone country", type: "text"},
-    {slug: "prooftell_email_verdict", title: "ProofTell: email result", type: "text"},
-    {slug: "prooftell_email_reason", title: "ProofTell: email reason", type: "text"},
-    {slug: "prooftell_checked_on", title: "ProofTell: checked on", type: "date"},
+    {slug: "prooftell_phone_valid", title: "Phone valid (ProofTell)", type: "text"},
+    {slug: "prooftell_phone_line_type", title: "Line type (ProofTell)", type: "text"},
+    {slug: "prooftell_phone_country", title: "Phone country (ProofTell)", type: "text"},
+    {slug: "prooftell_email_verdict", title: "Email result (ProofTell)", type: "text"},
+    {slug: "prooftell_email_reason", title: "Email reason (ProofTell)", type: "text"},
+    {slug: "prooftell_checked_on", title: "Checked on (ProofTell)", type: "date"},
 ] as const
 
 const text = (value: unknown) => (typeof value === "string" && value !== "" ? value : undefined)
@@ -52,10 +53,14 @@ async function attio(token: string, send: Fetch, method: string, path: string, d
     return ((await response.json()) as {data: unknown}).data
 }
 
-/** Adds the fields people do not have yet. */
-export async function prepareFields(token: string, send: Fetch): Promise<void> {
+/**
+ * Adds the fields people do not have yet, and returns the slugs a result can be saved in: Attio refuses a whole save
+ * that names an archived field, and archiving one is the workspace's way to do without it.
+ */
+export async function prepareFields(token: string, send: Fetch): Promise<Array<string>> {
     const path = "/v2/objects/people/attributes"
     const present = new Set<unknown>()
+    const archived = new Set<unknown>()
     const page = 500
     for (let offset = 0; ; offset += page) {
         const attributes = (await attio(
@@ -64,7 +69,10 @@ export async function prepareFields(token: string, send: Fetch): Promise<void> {
             "GET",
             `${path}?limit=${page}&offset=${offset}&show_archived=true`
         )) as Array<Json>
-        for (const attribute of attributes) present.add(attribute.api_slug)
+        for (const attribute of attributes) {
+            present.add(attribute.api_slug)
+            if (attribute.is_archived === true) archived.add(attribute.api_slug)
+        }
         if (attributes.length < page) break
     }
     for (const field of FIELDS) {
@@ -82,7 +90,14 @@ export async function prepareFields(token: string, send: Fetch): Promise<void> {
             },
         })
     }
+    return FIELDS.map((field) => field.slug).filter((slug) => !archived.has(slug))
 }
+
+/** The chosen checks whose result has a field to go in: the others would be charged for nothing. */
+export const savable = (choice: Choice, fields: Array<string>): Choice => ({
+    phone: choice.phone && fields.some((slug) => slug.startsWith("prooftell_phone_")),
+    email: choice.email && fields.some((slug) => slug.startsWith("prooftell_email_")),
+})
 
 /** Reads the people of these ids with the first phone number and the first email address of each. */
 export async function readPeople(
@@ -141,13 +156,17 @@ async function checkWithRetry(
     return result
 }
 
-/** Checks these people and saves the results. Small groups only: the caller has 30 seconds. */
+/** Checks these people and saves the results in `fields`. Small groups only: the caller has 30 seconds. */
 export async function checkPeople(
     keys: {prooftell: string; attio: string},
     ids: Array<string>,
     choice: Choice,
     send: Fetch,
-    {day = new Date().toISOString().slice(0, 10), wait = pause} = {}
+    {
+        day = new Date().toISOString().slice(0, 10),
+        wait = pause,
+        fields = FIELDS.map((field) => field.slug) as Array<string>,
+    } = {}
 ): Promise<Totals> {
     const totals: Totals = {saved: 0, empty: 0, failed: 0, notSaved: 0}
     const people = await readPeople(keys.attio, ids, send)
@@ -170,9 +189,12 @@ export async function checkPeople(
                 totals.failed++
                 return
             }
+            const kept = Object.entries(values(answers[0], answers[1], day)).filter(([slug]) =>
+                fields.includes(slug)
+            )
             try {
                 await attio(keys.attio, send, "PATCH", `/v2/objects/people/records/${person.id}`, {
-                    data: {values: values(answers[0], answers[1], day)},
+                    data: {values: Object.fromEntries(kept)},
                 })
                 totals.saved++
             } catch {
@@ -180,5 +202,6 @@ export async function checkPeople(
             }
         })
     )
+    if (totals.notSaved > 0 && totals.saved === 0) totals.stopped ??= "Nothing more was checked."
     return totals
 }

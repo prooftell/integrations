@@ -1,6 +1,6 @@
 import {Banner, Forms, TextBlock, useForm} from "attio/client"
 import type {Choice} from "../../../lib/people"
-import {count,people} from "../../../lib/words"
+import {count, people} from "../../../lib/words"
 
 export type Selection = {ids: Array<string>; phones: number; emails: number; sandbox: boolean}
 

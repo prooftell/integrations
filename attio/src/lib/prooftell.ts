@@ -105,6 +105,7 @@ export const isRetryable = (failure: Failure) => failure.status === 429 || failu
 export const stopsTheRun = (failure: Failure) => [401, 402, 403].includes(failure.status)
 
 export function phoneFields(answer: Json) {
+    const asked = part(part(answer, "signals"), text(answer.level) ?? "")
     const carrier = part(answer, "current_carrier")
     const fraud = part(answer, "fraud_score")
     return {
@@ -119,6 +120,8 @@ export function phoneFields(answer: Json) {
         reachable: bool(part(answer, "line_status").reachable),
         fraud_score: number(fraud.score),
         risk_level: text(fraud.risk_level),
+        level_missing:
+            asked.status === "unavailable" ? (text(asked.reason) ?? "unavailable") : undefined,
         cost: text(answer.cost),
     }
 }
