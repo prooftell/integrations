@@ -25,6 +25,13 @@ export default Extensions.defineExtension({
             })
             return
         }
+        if (read.results.some((part) => !part.connected)) {
+            await alert({
+                title: "Add your ProofTell key first",
+                text: "A workspace admin adds it in Settings → Apps & integrations → ProofTell. Nothing was checked.",
+            })
+            return
+        }
         const selection: Selection = {
             ids: read.results.flatMap((part) => part.ids),
             phones: read.results.reduce((sum, part) => sum + part.phones, 0),
