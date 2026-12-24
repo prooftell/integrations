@@ -16,8 +16,8 @@ There are two, generated from one definition, because an action has one URL:
 (`src/app/workflow-actions/<check>-hsmeta.json`: inputs, outputs, the error sentences) and the logo (Zapier's
 `assets/logo-512.png`). Never edit `projects/` by hand: change `scripts/build.mjs`, run `node scripts/build.mjs`,
 commit both. The scopes are the api's `HubSpotOAuth.SCOPES`, and `OPTIONAL_SCOPES` the workflows' one (`automation`), which
-HubSpot grants only to Professional and Enterprise accounts and drops for the others: they connect and check their
-contacts, without the actions (D238). The project and the api name the same scopes, so they are released together; the action names, inputs and outputs are the
+HubSpot documents as Professional's and Enterprise's, and drops for an account without it: that account connects and checks
+its contacts, without the actions (D238). The project and the api name the same scopes, so they are released together; the action names, inputs and outputs are the
 connectors' surface (`../CLAUDE.md`) and the api's `CrmChecks`; each `prooftell_error` code the api answers has its
 sentence in the actions' execution rules.
 
@@ -47,6 +47,11 @@ HubSpot's own rules, learnt at the first upload: an input takes exactly one valu
 checked, `STATIC_VALUE` for what is typed); an object type is named by its id (`0-1`, contacts); a rule's condition
 is a list of values; `permittedUrls` is required, empty here. The projects are `prooftell-staging` (app 60525952,
 private) and `prooftell` (app 60526039, marketplace).
+
+**Before anyone can install the production app**, its developer agrees to HubSpot's Acceptable Use Policy: the project →
+the app → Distribution → Begin publishing → Review and agree to the AUP. Until then every install ends on "Couldn't
+complete the connection"; staging's private app never asks for it, so its proof does not cover this. Before the listing the
+app takes up to 25 accounts, and its approval page warns of an unverified app, with a box to tick.
 
 After the first upload, the app's Auth page shows its client id and secret: the id goes to the service's env
 (`PROOFTELL_HUBSPOT_CLIENT_ID`), the secret into the environment's `integrations` secret
