@@ -23,6 +23,7 @@ How Attio's workflows treat a step, seen in the test workspace:
 - An empty value fails the run before our code is called, "Continue on error" or not: a workflow over people who may
   have no number needs a condition before the step (to say in the setup guide).
 - A step that ran costs one of Attio's own credits; a refused one costs none.
+- A value typed in a step's field counts once the field is left; until then the step says "This input is required".
 - A result with no value is not shown, so "Why the level is missing" says why a phone level did not answer
   (`not_offered` in production for the levels above the line type).
 - Attio refuses the UK's and France's numbers kept for drama (+447700900123): try the sandbox with +1 202 555 01xx.
@@ -53,7 +54,12 @@ needs a real terminal.
    A private link (the console → the app → ⋮ → Share privately) needs no review and serves 25 workspaces in all, but
    **it ends after two days** (the `exp` in its code; Attio's docs do not say so), so it is never published: the pages
    ask people to write to support@prooftell.com, and each one gets a fresh link (D239). To see an install as a customer
-   does: the workspace `prooftell-install-test`, which never ran `attio dev` and holds no key.
-4. **Publish app** in the console with `LISTING.md`; Attio aims to answer within a week. It asks for a walkthrough
-   video and three to seven designed images, 2960 × 1848, no raw screenshots. The test workspace's six fields were made
-   under their first titles ("ProofTell: phone valid"): rename them as in `src/lib/people.ts` before the images.
+   does: the workspace `prooftell-install-test`, which never ran `attio dev`; it holds the sandbox key named
+   "Attio video" and six made-up people (uninstalling the app removes the key).
+4. **Publish app** in the console, which asks for the review; Attio aims to answer within a week. The draft is saved
+   there from `LISTING.md`, with its four pictures (`assets/listing-1.png` to `-4.png`, rendered by `scripts/listing.cjs`:
+   Attio takes three to seven, 2960 × 1848, designed, no raw screenshots). A picture's slot in the console takes a file
+   only after a click on its "+".
+   The walkthrough video Attio asks for (install, connection, every feature) is `assets/walkthrough.mp4`, two and a half
+   minutes, kept on Adil's Mac and out of this public repo; the root's `tools/film.cjs` films such a page. Attio's docs
+   do not say where the video goes: expect the question after **Publish app**.

@@ -5,3 +5,5 @@ dist/
 *.log
 .DS_Store
 .work-activepieces/
+# the walkthrough videos sent to a marketplace: kept on the Mac, not in this public repo
+*.mp4

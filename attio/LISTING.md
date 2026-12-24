@@ -3,17 +3,17 @@
 What goes into the app's page in Attio's App Store, saved as a draft in the developer console (App listing). Each text is
 100 to 3,000 characters.
 
-| Field          | Value                                                                      |
-| -------------- | -------------------------------------------------------------------------- |
-| Name           | ProofTell                                                                  |
-| Tagline        | Phone, email and IP checks, and one risk score                             |
-| Category       | Data and enrichment                                                        |
-| Website        | https://prooftell.com/?utm_source=attio&utm_medium=integration             |
-| Documentation  | https://prooftell.com/integrations#attio                                   |
-| Support        | support@prooftell.com                                                      |
-| Terms, privacy | https://prooftell.com/terms, https://prooftell.com/privacy                 |
-| Logo           | `assets/logo-800.png`                                                      |
-| Pictures       | `assets/listing-1.png` to `listing-4.png` (`scripts/listing.cjs`)          |
+| Field          | Value                                                             |
+| -------------- | ----------------------------------------------------------------- |
+| Name           | ProofTell                                                         |
+| Tagline        | Phone, email and IP checks, and one risk score                    |
+| Category       | Data and enrichment                                               |
+| Website        | https://prooftell.com/?utm_source=attio&utm_medium=integration    |
+| Documentation  | https://prooftell.com/integrations#attio                          |
+| Support        | support@prooftell.com                                             |
+| Terms, privacy | https://prooftell.com/terms, https://prooftell.com/privacy        |
+| Logo           | `assets/logo-800.png`                                             |
+| Pictures       | `assets/listing-1.png` to `listing-4.png` (`scripts/listing.cjs`) |
 
 ## Overview
 
