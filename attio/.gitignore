@@ -1,2 +1,4 @@
 .attio/
 *.tsbuildinfo
+.env
+.env.local

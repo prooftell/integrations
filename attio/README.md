@@ -25,16 +25,16 @@ K=$(sed -n 7p ../../keys/smoke-accounts.txt | grep -o 'pt_test_[A-Za-z0-9_]*' | 
 PROOFTELL_KEY="$K" npm test                            # the real API is staging's, in its sandbox; Attio is a fake
 ```
 
-`npm run dev` runs it in a workspace, signed in with `npx attio login`.
+`npm run dev -- -w prooftell` runs it in the test workspace, signed in with `npx attio login` (kept in the Mac's keychain); it
+needs a real terminal.
 
 ## Publishing
 
-1. An Attio account on `admin@prooftell.com` with a workspace (the free plan runs workflows and apps), then at
-   https://build.attio.com a developer account named ProofTell, its logo `assets/logo-800.png`
-   (`scripts/icon.cjs`).
-2. There, the app `prooftell`: a workspace connection of type Secret, its help the connectors' text about the key; the
-   scopes `object_configuration:read-write` (adds the six fields) and `record_permission:read-write` (reads the selected
-   people, saves the results).
+1. The Attio account is `adil@epicgrove.ltd`: the workspace `prooftell` for the tests, and at https://build.attio.com the
+   developer account ProofTell, its logo `assets/logo-800.png` (`scripts/icon.cjs`).
+2. There, the app `prooftell`: a workspace connection of type Secret (Attio gives it no help text: its field says only
+   "Workspace Connection", so the listing and the site say to paste the ProofTell key), and two scopes, Records and Object
+   configuration, both Read-write.
 3. `npx attio version create`; the private invite link serves up to 25 workspaces with no review: prove the four steps
    and the people action there, then put the app on the pages (D189).
 4. **Publish app** in the console with `LISTING.md`; Attio aims to answer within a week. It asks for a walkthrough
