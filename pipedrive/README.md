@@ -33,6 +33,7 @@ connection only when it is refused.
 1. The form is filled in as `LISTING.md` says; the draft can be installed in our own account only ("Install and test").
 2. Before the review: the callback and the action's address are production's, the api and the dashboard are deployed there
    with the app's client id and secret, and an install, a check, a disconnection and an uninstall are proven.
+   All true of the draft today, the disconnection proven on staging alone.
 3. **Send to review** locks every field until the answer. Pipedrive installs the app and may ask for changes.
 4. Once approved the app is "Unpublished" until **Publish**. Then the pages link to its listing in place of "ask us for
    the link".
