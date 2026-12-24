@@ -51,7 +51,8 @@ private) and `prooftell` (app 60526039, marketplace).
 **Before anyone can install the production app**, its developer agrees to HubSpot's Acceptable Use Policy: the project →
 the app → Distribution → Begin publishing → Review and agree to the AUP. Until then every install ends on "Couldn't
 complete the connection"; staging's private app never asks for it, so its proof does not cover this. Before the listing the
-app takes up to 25 accounts, and its approval page warns of an unverified app, with a box to tick.
+app takes up to 25 accounts, and whoever connects it passes HubSpot's warning about an unverified app, typing "I accept
+the risk" to continue. The policy was agreed to on 2026-12-24.
 
 After the first upload, the app's Auth page shows its client id and secret: the id goes to the service's env
 (`PROOFTELL_HUBSPOT_CLIENT_ID`), the secret into the environment's `integrations` secret
