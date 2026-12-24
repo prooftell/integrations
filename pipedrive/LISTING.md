@@ -122,7 +122,8 @@ To stop, disconnect the company in ProofTell under Developers → Integrations, 
 
 ## The review's video
 
-About three minutes, filmed in production with the root's `tools/film.cjs`, in English, with captions and no voice. Pipedrive asks to
+Filmed in production on 2026-12-24 with the root's `tools/film.cjs`: 2 min 49 s, in English, with captions and no voice, the waits cut.
+`assets/walkthrough.mp4`, kept on the Mac and out of this public repo. Pipedrive asks to
 see the permissions explained, the installation, the key functions and the uninstallation. The people are made up.
 
 | # | On screen | Caption |
@@ -131,15 +132,15 @@ see the permissions explained, the installation, the key functions and the unins
 | 2 | The consent page, on Contacts | Contacts: Full access. We read the phones and emails you choose, and write the results on those people |
 | 3 | The consent page, on Contact fields | Contact fields: Full access. We add the ProofTell fields that hold the results. No other field is touched |
 | 4 | Cancel on the consent page, then the dashboard | Cancel connects nothing, and says so |
-| 5 | Install again, Allow and install | Allow the access, and ProofTell opens |
-| 6 | The organization, then the company's name, Connect Pipedrive | Choose the organization your company joins, check its name, then connect |
-| 7 | People, three ticked, ⋯, Check with ProofTell | In Pipedrive, select people and choose Check with ProofTell |
-| 8 | The checks and the total | Pick the checks. The price is shown before anything runs |
+| 5 | Install again, Allow and Install | Allow the access, and ProofTell opens |
+| 6 | The organization, then the company's name, Connect Pipedrive | Choose the organization your company joins. Check the company's name, then connect. Connected. Pipedrive is now on the Integrations page |
+| 7 | Pipedrive's guide to the app; then People, three ticked, ⋯, Check with ProofTell | In Pipedrive, a short guide opens the first time. Select people, open the ⋯ menu and choose Check with ProofTell |
+| 8 | Read these people; the checks and the total | ProofTell opens with the people you selected. Reading them is free. Pick the checks. The price is shown before anything runs |
 | 9 | The run, then its results | Each phone and email is checked for real |
 | 10 | Write results to Pipedrive, until it says saved | One click saves the results. This step is free |
-| 11 | A person's page, on the ProofTell fields | The answer is on the person, in fields you can filter |
-| 12 | The people's list with ProofTell columns | Only ProofTell's own fields were written |
+| 11 | The people's list with ProofTell columns | The answers are on your people, in ProofTell's own fields. No other field was changed |
+| 12 | A person's page, on the ProofTell fields | On a person's page too, with the reason and the date of the check |
 | 13 | Developers → Integrations, Disconnect, confirm | Disconnecting in ProofTell ends our access at once |
 | 14 | Pipedrive's installed apps, without ProofTell | Pipedrive no longer lists the app |
-| 15 | Installed again, then Tools and apps → Installed apps → ProofTell for Pipedrive → Uninstall | Uninstalling in Pipedrive works too |
+| 15 | Installed again, then Tools and apps → Installed apps → ProofTell for Pipedrive → Uninstall | Installed again. This time, we uninstall it in Pipedrive |
 | 16 | Developers → Integrations, no Pipedrive | ProofTell hears of it and ends the connection. The results stay on your people |
