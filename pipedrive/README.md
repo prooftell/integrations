@@ -25,6 +25,13 @@ NODE_PATH=<a node_modules with playwright> CH=<a Chromium> node scripts/listing.
 A connection remembers which app made it: only that app can refresh its tokens or revoke them. A company connected through the
 private app stays connected after the public one's approval.
 
+**Connecting staging while the review lasts.** The dashboard's button on staging opens the public app, whose addresses are production's since the review:
+Pipedrive answers "Redirect URI doesn't match". Open the private app's own page instead, `https://oauth.pipedrive.com/oauth/authorize` with "ProofTell dev"'s
+client id and `https://app.prooftell.dev/integrations/pipedrive/callback` as `redirect_uri`; our page then asks for the organization.
+
+**Its tokens.** The same person and company accepting twice get the same refresh token, and a renewal keeps it; revoking one ends both and takes the app out
+of the company (measured on 2026-12-25).
+
 **An uninstall.** Pipedrive sends `DELETE` to the app's callback address, with the app's client id and secret as Basic
 authentication and the company in the body. It is one user's uninstall, so the api asks Pipedrive for new tokens and ends the
 connection only when it is refused.

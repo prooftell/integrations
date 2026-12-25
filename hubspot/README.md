@@ -58,10 +58,21 @@ After the first upload, the app's Auth page shows its client id and secret: the 
 (`PROOFTELL_HUBSPOT_CLIENT_ID`), the secret into the environment's `integrations` secret
 (`api/src/main/java/prooftell/integrations/IntegrationsConfig.java` says its shape), and the api's
 `actionReceipts` TTL policy is deployed first (`firebase deploy --only firestore` in `api/`). Staging's app is
-allowlisted to the test account in the project's settings. The marketplace listing: `LISTING.md` holds its copy, tab by tab, and
+allowlisted to account 6798532 in the project's settings; HubSpot's own test accounts (Development → Test accounts) install it without being listed,
+after its warning about an unverified app. One on the free tools, 52501933, was used on 2026-12-25; HubSpot deletes it on 2027-03-25 unless it is used. The marketplace listing: `LISTING.md` holds its copy, tab by tab, and
 what must stand before the submission — three active installs by unaffiliated accounts, every URL live, the setup
 guide (`/integrations#hubspot`) among them; the icon is `assets/listing-icon-800.png` (`scripts/icon.cjs`). The
 initial review takes up to ten business days (D190).
 
 HubSpot replaces the broad scopes with granular ones: it migrates the apps by itself on 2027-09-14; until then its app
 page offers the migration.
+
+## What HubSpot does with an access
+
+Measured on 2026-12-25 on a test account; the api's rules follow it.
+
+- Every permission of one app by the same person for the same account shares one refresh token. Refreshing keeps it; revoking one ends them all; the
+  permission given next has a new one. An access token already given works until its 30 minutes are over.
+- Once the app is uninstalled in HubSpot, a refresh answers 400 `BAD_REFRESH_TOKEN`: the connection ends, and the dashboard says so.
+- Custom properties: the free tools hold 10 in all by HubSpot's catalogue. Its counter (`GET /crm/v3/limits/custom-properties`) said 0 of 10 with 21 in the
+  account and none refused: it counts late.
