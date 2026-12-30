@@ -30,7 +30,7 @@ and its history says why. Requests are signed with the app's client secret; the 
 
 ## Publishing
 
-Adil, once (the plan's §7.6 step 1): a HubSpot account for ProofTell on `admin@prooftell.com`, a personal access key
+Adil, once (the plan's §7.6 step 1): a HubSpot account for ProofTell (it is on Adil's own sign-in), a personal access key
 for the CLI (Development → Keys, or `hs account auth`'s link) saved as `hubspot.txt` in `../../keys/` (a date line,
 the key on line 2, the `.gitattributes` entry), and a second HubSpot account to install the staging app into. Then:
 
@@ -59,7 +59,7 @@ After the first upload, the app's Auth page shows its client id and secret: the 
 (`api/src/main/java/prooftell/integrations/IntegrationsConfig.java` says its shape), and the api's
 `actionReceipts` TTL policy is deployed first (`firebase deploy --only firestore` in `api/`). Staging's app is
 allowlisted to account 6798532 in the project's settings; HubSpot's own test accounts (Development → Test accounts) install it without being listed,
-after its warning about an unverified app. One on the free tools, 52501933, was used on 2026-12-25; HubSpot deletes it on 2027-03-25 unless it is used. The marketplace listing: `LISTING.md` holds its copy, tab by tab, and
+after its warning about an unverified app. One on the free tools, 52501933, was used on 2026-12-25; HubSpot deletes it on 2027-03-25 unless it is used. One with trials of the paid plans, 52520554 (until 2027-03-30 in the same way), holds a workflow in each of HubSpot's builders, neither running: the four actions in the new one, the email check in the legacy one (which lists the other three), their answers copied by Edit record and branched on, proven on 2026-12-30 with the sandbox's inputs. The marketplace listing: `LISTING.md` holds its copy, tab by tab, and
 what must stand before the submission — three active installs by unaffiliated accounts, every URL live, the setup
 guide (`/integrations#hubspot`) among them; the icon is `assets/listing-icon-800.png` (`scripts/icon.cjs`). The
 initial review takes up to ten business days (D190).
