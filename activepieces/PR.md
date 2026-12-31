@@ -1,6 +1,8 @@
 # The Activepieces pull request
 
-Not opened yet: the lead opens it on Adil's word. Everything below is ready.
+Opened on 2026-11-01 (activepieces/activepieces#17117) and closed the same minute by their bot, which refuses outside
+pull requests. Kept for the day a maintainer reopens it; meanwhile the piece is our own npm package,
+`@prooftell/piece-prooftell` (`../CLAUDE.md`).
 
 ## Where
 
@@ -46,8 +48,8 @@ was tested, no Linear ticket, "no" ticked under both required sections.
 - The "Linear ticket" check (`linear-ticket-check.yml`) fails until a maintainer writes a ticket into the
   description; an outside PR has none, so nothing to do on our side.
 - Piece PRs leave `src/i18n/translation.json` to their nightly job (their brain, 2026-10-30): none is included.
-- The `User-Agent` version is a constant in `src/lib/common/index.ts`, mirrored from `package.json` (`0.0.1`):
-  bump both together.
+- The `User-Agent` version is a constant in `src/lib/common/index.ts`, to be the same as the package's. It says
+  `0.0.1` while the package is at 1.0.0: set it with the next release, and both together from then on.
 - `test/staging-run.js` next to this file runs every action of the built piece against staging:
   `K=$(sed -n 7p keys/smoke-accounts.txt) node integrations/activepieces/test/staging-run.js <clone>/packages/pieces/community/prooftell/dist`
   (it redirects `api.prooftell.com` to `api.prooftell.dev` at the `fetch` level; the piece itself has no override).

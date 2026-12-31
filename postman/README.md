@@ -48,4 +48,4 @@ the diff of the collection before committing: the generator's output is the arti
    passed it.
 5. The link back: the workspace's URL (`https://www.postman.com/<team>/workspace/prooftell`) goes into
    `web/src/data/integrations.ts` and `app/src/lib/integrations.ts` as the Postman entry's link, with `available`
-   flipped (plan §4, §5, §8.3), and into `RUNBOOK.md` → Integrations.
+   flipped (plan §4, §5, §8.3), and into the workspace's `INTEGRATIONS.md` §10.

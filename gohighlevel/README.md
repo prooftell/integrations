@@ -43,5 +43,6 @@ npx -y -p @gohighlevel/marketplace-cli@1.1.0 ghl app validate --remote  # publis
 A push or a pull rewrites the action headers' value as `${remote}` (GoHighLevel keeps the secret): push after
 `build.mjs`, which writes the `${env:…}` reference again. **An action shows in a workflow's builder only once published**
 (`ghl app actions publish <key> --notes "…" --force`); staging's four are. To change a published action:
-`ghl app actions new-version <key>`, then `build.mjs`, push, publish. The private staging app is installed by its draft
-version (the api adds `version_id`); the public app enters the marketplace's review with `ghl app publish`.
+`ghl app actions new-version <key>`, then `build.mjs`, push, publish. The staging app is live
+(1.0.0, private). A draft is installed by its version: the api adds `version_id` to the consent link whenever its secret holds `versionId`, which comes
+out once the app is live. The public app enters the marketplace's review with `ghl app publish`.

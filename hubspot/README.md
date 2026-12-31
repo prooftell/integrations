@@ -43,6 +43,9 @@ HUBSPOT_ACCOUNT_ID=6798532 HUBSPOT_PERSONAL_ACCESS_KEY="$K" npx -y -p @hubspot/c
 HUBSPOT_ACCOUNT_ID=6798532 HUBSPOT_PERSONAL_ACCESS_KEY="$K" npx -y -p @hubspot/cli@8.18.0 hs project upload --use-env --force -m "<what changed>"
 ```
 
+**An upload is live at once**, for every account connected to that app: in `projects/production` it is a release. With `--skip-auto-deploy` it only
+builds, and `hs project deploy --build <n>` puts that build live; `hs project list-builds --project=prooftell` says which one is.
+
 HubSpot's own rules, learnt at the first upload: an input takes exactly one value type (`OBJECT_PROPERTY` for what is
 checked, `STATIC_VALUE` for what is typed); an object type is named by its id (`0-1`, contacts); a rule's condition
 is a list of values; `permittedUrls` is required, empty here. The projects are `prooftell-staging` (app 60525952,
@@ -54,10 +57,8 @@ complete the connection"; staging's private app never asks for it, so its proof 
 app takes up to 25 accounts, and whoever connects it passes HubSpot's warning about an unverified app, typing "I accept
 the risk" to continue. The policy was agreed to on 2026-12-24.
 
-After the first upload, the app's Auth page shows its client id and secret: the id goes to the service's env
-(`PROOFTELL_HUBSPOT_CLIENT_ID`), the secret into the environment's `integrations` secret
-(`api/src/main/java/prooftell/integrations/IntegrationsConfig.java` says its shape), and the api's
-`actionReceipts` TTL policy is deployed first (`firebase deploy --only firestore` in `api/`). Staging's app is
+After the first upload, the app's Auth page shows its client id and secret: both go into the environment's `integrations` secret
+(the workspace's `INTEGRATIONS.md` §7), and the api's `actionReceipts` TTL policy is deployed first (`firebase deploy --only firestore` in `api/`). Staging's app is
 allowlisted to account 6798532 in the project's settings; HubSpot's own test accounts (Development → Test accounts) install it without being listed,
 after its warning about an unverified app. One on the free tools, 52501933, was used on 2026-12-25; HubSpot deletes it on 2027-03-25 unless it is used. One with trials of the paid plans, 52520554 (until 2027-03-30 in the same way), holds a workflow in each of HubSpot's builders, neither running: the four actions in the new one, the email check in the legacy one (which lists the other three), their answers copied by Edit record and branched on, proven on 2026-12-30 with the sandbox's inputs. The marketplace listing: `LISTING.md` holds its copy, tab by tab, and
 what must stand before the submission — three active installs by unaffiliated accounts, every URL live, the setup

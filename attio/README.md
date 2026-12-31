@@ -25,7 +25,7 @@ How Attio's workflows treat a step, seen in the test workspace:
 - A step that ran costs one of Attio's own credits; a refused one costs none.
 - A value typed in a step's field counts once the field is left; until then the step says "This input is required".
 - A result with no value is not shown, so "Why the level is missing" says why a phone level did not answer
-  (`not_offered` in production for the levels above the line type).
+  (`not_offered` in production for the fraud score).
 - Attio refuses the UK's and France's numbers kept for drama (+447700900123): try the sandbox with +1 202 555 01xx.
 
 A block's, an extension's and an output's id never change once the app is published.
@@ -39,12 +39,13 @@ K=$(sed -n 7p ../../keys/smoke-accounts.txt | grep -o 'pt_test_[A-Za-z0-9_]*' | 
 PROOFTELL_KEY="$K" npm test                            # the real API is staging's, in its sandbox; Attio is a fake
 ```
 
-`npm run dev -- -w prooftell` runs it in the test workspace, signed in with `npx attio login` (kept in the Mac's keychain); it
-needs a real terminal.
+`npm run dev -- -w prooftell` runs it in the test workspace, signed in with `npx attio login` (kept in the Mac's keychain, and forgotten
+after some days without use: `npx attio whoami` says). It needs a real terminal, as `login` and `version` do: from a session without one, the workspace's
+`tools/in-terminal.py`.
 
 ## Publishing
 
-1. The Attio account is `adil@epicgrove.ltd`: the workspace `prooftell` for the tests, and at https://build.attio.com the
+1. The Attio account is the company's: the workspace `prooftell` for the tests, and at https://build.attio.com the
    developer account ProofTell, its logo `assets/logo-800.png` (`scripts/icon.cjs`).
 2. There, the app `prooftell`: a workspace connection of type Secret (Attio gives it no help text: its field says only
    "Workspace Connection", so the listing and the site say to paste the ProofTell key), and two scopes, Records and Object

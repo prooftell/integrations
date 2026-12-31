@@ -10,7 +10,7 @@ forms). The words follow the plan (`plans/2026-10-31-integrations.md` §1) and t
 | Homepage URL | https://prooftell.com/integrations?utm_source=zapier&utm_medium=integration |
 | Help or support URL | https://prooftell.com/integrations#zapier |
 | Support email | support@prooftell.com |
-| Role | Employee of ProofTell (the account is support@prooftell.com) |
+| Role | Employee of ProofTell (the account is admin@prooftell.com) |
 | Intended audience | Public |
 | Logo | `assets/logo-512.png`, committed here: the ProofTell mark (`design/system/assets/Logos/prooftell-mark.svg`) rendered square at 512 × 512 on a transparent background by `scripts/logo.cjs`, the way `web/scripts/icons.cjs` renders the site's bitmap icons (Playwright and Chromium from outside the repo: `NODE_PATH=… CH=… node scripts/logo.cjs`). Zapier asks for a square PNG of at least 256 × 256 |
 

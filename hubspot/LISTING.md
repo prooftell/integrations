@@ -32,7 +32,7 @@ provider never named (D68), HubSpot's name never joined to ours or our mark.
 
 **Demo video:** none at first (optional).
 
-**Screenshots** (up to eight, each with its alt text):
+**Screenshots** (up to eight, each with its alt text; none is made yet: in the test account 52520554, before 2027-03-30):
 1. A HubSpot workflow with "Look up a phone number" and its outputs: "A HubSpot workflow step that looks up the
    contact's phone number with ProofTell."
 2. The action's outputs used in a branch on `line_type`: "A workflow branch on the line type ProofTell returned."
@@ -60,7 +60,7 @@ the documented test inputs, so a workflow can be built before it spends anything
 
 | ProofTell | HubSpot | Direction | Description |
 |-----------|---------|-----------|-------------|
-| Check results | Contacts | Both | The workflow actions take a contact's phone, email or IP address and return the result. Check all contacts reads the contacts' phone, mobile phone and email; writing the results back sets the ProofTell properties (phone valid, E.164, line type, country, current carrier, ported, on the network, fraud score, risk level, email result, verdict, reason, checked on), in a property group ProofTell created the first time |
+| Check results | Contacts | Both | The workflow actions take a contact's phone, email or IP address and return the result. Check all contacts reads the contacts' phone, mobile phone and email; writing the results back sets the ProofTell properties (phone valid, E.164, line type, country, current carrier, ported, on the network, email result, verdict, reason, checked on), in a property group ProofTell created the first time |
 
 **HubSpot features your app works with:** Workflows; Contacts; Contact properties.
 

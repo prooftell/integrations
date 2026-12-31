@@ -15,19 +15,16 @@ saves the results, and the dashboard holds the pages. This folder keeps what the
 NODE_PATH=<a node_modules with playwright> CH=<a Chromium> node scripts/listing.cjs   # scripts/listing.html → assets/
 ```
 
-## Two apps
+## The apps
 
 | App | Type | Installed from | Callback |
 | --- | --- | --- | --- |
+| ProofTell dev | Private, a draft: our own account alone | Staging's dashboard | Staging's dashboard's |
 | ProofTell | Private, live | Our link, sent to whoever asks at support@prooftell.com | The dashboard's |
 | ProofTell for Pipedrive | Public | Pipedrive's marketplace, once approved | The api's, `/integrations/pipedrive/marketplace/callback` |
 
 A connection remembers which app made it: only that app can refresh its tokens or revoke them. A company connected through the
 private app stays connected after the public one's approval.
-
-**Connecting staging while the review lasts.** The dashboard's button on staging opens the public app, whose addresses are production's since the review:
-Pipedrive answers "Redirect URI doesn't match". Open the private app's own page instead, `https://oauth.pipedrive.com/oauth/authorize` with "ProofTell dev"'s
-client id and `https://app.prooftell.dev/integrations/pipedrive/callback` as `redirect_uri`; our page then asks for the organization.
 
 **Its tokens.** The same person and company accepting twice get the same refresh token, and a renewal keeps it; revoking one ends both and takes the app out
 of the company (measured on 2026-12-25).
@@ -46,5 +43,5 @@ connection only when it is refused.
    receipt with no link to open, and says the review may take more than 30 days; a person or an AI agent
    tests the app with the test account, so its password and balance stay as they are. A rejection comes by email with its
    reasons, and the app can be sent again. To ask for a person: the address on its "App approval process" page.
-4. Once approved the app is "Unpublished" until **Publish**. Then the pages link to its listing in place of "ask us for
-   the link".
+4. Once approved the app is "Unpublished" until **Publish**. What follows has an order (the api's keys, the dashboard, the site): the workspace's
+   `INTEGRATIONS.md` §8.

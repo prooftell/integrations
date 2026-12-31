@@ -166,8 +166,8 @@ The invite link is on the site's and the dashboard's integration pages, and stay
 
 A change is a file edited here, `node validate.js`, then `make-cli … set-section` with the file (way 3) or "Deploy
 to Make" (way 1, the manifest's origin and `idMapping` name the app); a published app's modules cannot be removed,
-only hidden. The token, the invite link and the review's state are operated from the workspace's `RUNBOOK.md` →
-Integrations.
+only hidden. The token, the invite link and the review's state are in the workspace's
+`INTEGRATIONS.md`, §8 and §10.
 
 ## Choices worth knowing
 

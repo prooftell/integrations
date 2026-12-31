@@ -42,37 +42,23 @@ PROOFTELL_API_KEY=$(sed -n 10p ../../keys/smoke-accounts.txt) \
 npx zapier-platform test -- test/triggers.test.js
 ```
 
-## Tomorrow: publishing
+## Publishing
 
-Adil creates the Zapier developer account (developer.zapier.com, on support@prooftell.com), a deploy key
-(Settings → Deploy keys) saved as `keys/zapier.txt` (a date line, the key on line 2, the `.gitattributes`
-entry), and, in his production ProofTell account, an organization "Zapier review" with a $5 top-up, where
-`integration-testing@zapier.com` is invited as a developer. Then, from this folder:
+The integration is public, in beta until 2027-02-15: app 248997 of ProofTell's developer account (`.zapierapprc` holds the
+app's id, no secret). No command needs a sign-in:
 
-1. `npx zapier-platform login --sso` or `npx zapier-platform login` with the deploy key (`ZAPIER_DEPLOY_KEY=$(sed -n 2p
-   ../../keys/zapier.txt) npx zapier-platform …` works for every command without a login).
-2. Register the app, with `LISTING.md`'s values; `.zapierapprc` is written, commit it (it holds the app's id,
-   no secret):
+```sh
+ZAPIER_DEPLOY_KEY=$(sed -n 2p ../../keys/zapier.txt) npx zapier-platform versions   # each version, its state and its users
+```
 
-   ```sh
-   npx zapier-platform register "ProofTell" \
-     --desc "ProofTell is a verification API: a phone number, an email address and an IP address checked, or scored together as one risk score." \
-     --url "https://prooftell.com/integrations?utm_source=zapier&utm_medium=integration" \
-     --audience global --role employee --category developer-tools --no-subscribe
-   ```
-3. `npx zapier-platform push`: the version 1.0.0 goes up, private to the account.
-4. `npx zapier-platform users:add <email>` for each tester (Adil's own account, `integration-testing@zapier.com`
-   for Zapier's reviewers), or `npx zapier-platform users:links` for the invite link.
-5. In Zapier, with a key of the "Zapier review" organization: one Zap per action, turned on, with at least one
-   run each (the review requires it); for the trigger, one 3-row file uploaded in the dashboard and run to
-   completion, then the Zap turned on. Zapier's publishing checks also count users: at least three Zapier accounts
-   each with a live Zap on the app (S001; live means on, with a recent successful run), so two more accounts take
-   the invite link and turn one on. And the logo, `assets/logo-512.png`, is uploaded in developer.zapier.com (M004).
-   `npx zapier-platform validate` lists every publishing task still open; none may remain.
-6. `npx zapier-platform promote 1.0.0 --yes` (it sends the version's section of `CHANGELOG.md`, which it requires; on a
-   private app it answers with the publishing form's URL, developer.zapier.com/app/248997/publishing), then the
-   publishing request there with `LISTING.md`'s copy and the test Zaps. Zapier lists the app in beta about a week later; public after 90 days.
+**A new version** is a bump of `version` in `package.json`, its section in `CHANGELOG.md` (`promote` requires it), `npx zapier-platform push`,
+then `promote <version> --yes` and, once users are on the one before, `migrate <old> <new>`. A promoted version that has users cannot be
+pushed over. A new trigger or action is looked at by Zapier; `npx zapier-platform validate` lists what its publishing still asks for.
+A description stays one sentence, with no app name and no billing; an output field is snake_case (the reviewer's rules).
 
-A new version is a bump of `version` in `package.json`, its section in `CHANGELOG.md`, `npx zapier-platform push`, then `npx zapier-platform promote` and, once
-users are on it, `npx zapier-platform migrate <old> <new>`. The deploy key, the app id and each review's state are
-operated from the workspace's `RUNBOOK.md` → Integrations.
+**A Zap template**: `TEMPLATES.md`.
+
+**What the first release took** (November 2026), should an app be registered again: `register` with `LISTING.md`'s values, `push`; a ProofTell organization
+with a balance, where Zapier's reviewers are invited; one Zap per action, turned on, with a run each, and the trigger's after a file run to
+completion; three Zapier accounts each with a live Zap (S001); the logo, `assets/logo-512.png`, uploaded in developer.zapier.com (M004); then
+`promote` and the form it answers with, filled in from `LISTING.md`.
