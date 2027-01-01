@@ -1,5 +1,5 @@
 # ProofTell
-ProofTell checks a phone number, an email address and an IP address, one at a time or together as a 0 to 100 risk score with a verdict and its reasons. This connector puts those checks in a flow: look up a phone number at one of five levels, from a free basic check to a fraud score; verify an email address; look up an IP address; or assess the risk of an identity from any mix of the three. Every check is charged from your ProofTell balance; the sandbox is free.
+ProofTell checks a phone number, an email address and an IP address, one at a time or together as a 0 to 100 risk score with a verdict and its reasons. This connector puts those checks in a flow: look up a phone number at one of four levels, from a free basic check to the line's status on the network; verify an email address; look up an IP address; or assess the risk of an identity from any mix of the three. Every check is charged from your ProofTell balance; the sandbox is free.
 
 ## Publisher: ProofTell
 
@@ -8,7 +8,7 @@ A ProofTell account, created at [prooftell.com](https://prooftell.com/integratio
 
 ## Supported Operations
 ### Look up a phone number
-Checks a phone number at the level you choose, each level including the ones before it: Basic (free: valid or not, the formats and the country), Line type (the default: the line type and the carrier the number was allocated to), Current carrier (the carrier the number is on today and whether it was ported), Line status (whether the subscriber is on the network right now) and Fraud score (a 0 to 100 score with its risk level and the number's fraud flags).
+Checks a phone number at the level you choose, each level including the ones before it: Basic (free: valid or not, the formats and the country), Line type (the default: the line type and the carrier the number was allocated to), Current carrier (the carrier the number is on today and whether it was ported) and Line status (whether the subscriber is on the network right now).
 ### Verify an email address
 Verifies an email address: whether it is deliverable, the result and its reason, the flags (disposable, role account, free provider, catch-all) and a likely correction of a misspelt domain. A syntax error, an unknown and a soft bounce are free.
 ### Look up an IP address

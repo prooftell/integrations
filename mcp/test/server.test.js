@@ -68,7 +68,7 @@ describe('against a local api', () => {
     assert.equal(byName.look_up_ip_address.title, 'Look up an IP address')
     assert.equal(byName.assess_identity_risk.title, 'Assess the risk of an identity')
     assert.deepEqual(byName.look_up_phone_number.inputSchema.required, ['phone'])
-    assert.deepEqual(byName.look_up_phone_number.inputSchema.properties.level.enum, ['basic', 'line_type', 'current_carrier', 'line_status', 'fraud_score'])
+    assert.deepEqual(byName.look_up_phone_number.inputSchema.properties.level.enum, ['basic', 'line_type', 'current_carrier', 'line_status'])
     for (const name of ['look_up_phone_number', 'verify_email_address', 'look_up_ip_address', 'assess_identity_risk']) {
       assert.match(byName[name].description, /Charged per (check|signal) from your balance; the sandbox \(a pt_test_ key\) is free\./)
       assert.equal(byName[name].annotations.readOnlyHint, false)

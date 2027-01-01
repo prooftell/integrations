@@ -17,7 +17,6 @@ export default Workflows.defineConfigurator(block, (workflowBlock) => {
                     {value: "line_type", label: "Line type"},
                     {value: "current_carrier", label: "Current carrier"},
                     {value: "line_status", label: "Line status"},
-                    {value: "fraud_score", label: "Fraud score"},
                 ]}
             />
             <Outcome
@@ -32,8 +31,6 @@ export default Workflows.defineConfigurator(block, (workflowBlock) => {
                     current_carrier: Workflows.OutcomeSchema.string().title("Current carrier"),
                     ported: Workflows.OutcomeSchema.boolean().title("Ported"),
                     reachable: Workflows.OutcomeSchema.boolean().title("Reachable"),
-                    fraud_score: Workflows.OutcomeSchema.number().title("Fraud score"),
-                    risk_level: Workflows.OutcomeSchema.string().title("Risk level"),
                     level_missing: Workflows.OutcomeSchema.string().title(
                         "Why the level is missing"
                     ),

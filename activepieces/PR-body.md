@@ -9,8 +9,7 @@ is the free sandbox (simulated, deterministic answers); a `pt_live_` key spends 
 **Actions** (each a `POST`, the response body returned as it is, with `cost` and `currency`):
 
 - **Look up a phone number** — `POST /v1/phone`: validity, formats, country, then by level (a static dropdown:
-  Basic, Line type, Current carrier, Line status, Fraud score) the line type, current carrier, line status or fraud
-  score.
+  Basic, Line type, Current carrier, Line status) the line type, current carrier or line status.
 - **Verify an email address** — `POST /v1/email`: deliverable, undeliverable, risky or unknown, with the reason,
   the flags and a did-you-mean suggestion; an optional timeout in milliseconds.
 - **Look up an IP address** — `POST /v1/ip`: Tor, VPN, datacenter and anonymous flags, geography, ASN.

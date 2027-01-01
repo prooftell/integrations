@@ -95,11 +95,11 @@ test("a phone level that did not answer says why; one that did says nothing", ()
         api.phoneFields({valid: true, level, signals: {line_type: {status: "ok"}, [level]: line}})
             .level_missing
     assert.equal(
-        missing("fraud_score", {status: "unavailable", reason: "not_offered"}),
+        missing("current_carrier", {status: "unavailable", reason: "not_offered"}),
         "not_offered"
     )
     assert.equal(missing("line_status", {status: "unavailable"}), "unavailable")
-    assert.equal(missing("fraud_score", {status: "ok"}), undefined)
+    assert.equal(missing("current_carrier", {status: "ok"}), undefined)
     assert.equal(api.phoneFields({valid: false}).level_missing, undefined)
 })
 

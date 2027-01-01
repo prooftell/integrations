@@ -18,7 +18,7 @@ checks in a workflow: four operations on ProofTell's public API, charged per che
 with a free sandbox key for building and testing.
 
 - **Look up a phone number**: whether the number is valid, its formats and country, then by level its line type,
-  current carrier, line status or fraud score.
+  current carrier or line status.
 - **Verify an email address**: deliverable, undeliverable, risky or unknown, with the reason, the flags and a
   likely correction of a misspelt domain.
 - **Look up an IP address**: where the address is, what network it is on, and whether it is Tor, a VPN or a

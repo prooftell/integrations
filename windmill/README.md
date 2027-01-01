@@ -8,7 +8,7 @@ nothing is stored on the way. Each check is charged per check from your balance;
 
 | Script | Call | Inputs |
 |---|---|---|
-| `scripts/look_up_a_phone_number.ts` | `POST /v1/phone` | `phone`; `country`, for a number in national format; `level`: `basic`, `line_type` (the default), `current_carrier`, `line_status`, `fraud_score` |
+| `scripts/look_up_a_phone_number.ts` | `POST /v1/phone` | `phone`; `country`, for a number in national format; `level`: `basic`, `line_type` (the default), `current_carrier`, `line_status` |
 | `scripts/verify_an_email_address.ts` | `POST /v1/email` | `email`; `timeout`, 1000 to 45000 ms |
 | `scripts/look_up_an_ip_address.ts` | `POST /v1/ip` | `ip` |
 | `scripts/assess_the_risk_of_an_identity.ts` | `POST /v1/assess` | any of `phone`, `email`, `ip` (one at least); `country`; `reference` |

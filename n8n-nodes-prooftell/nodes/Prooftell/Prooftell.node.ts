@@ -65,7 +65,7 @@ export class Prooftell implements INodeType {
 						value: 'lookup',
 						action: 'Look up a phone number',
 						description:
-							'Checks a phone number: valid or not, its formats and country, then by level its line type, current carrier, line status or fraud score. Charged per check from your balance; the sandbox is free.',
+							'Checks a phone number: valid or not, its formats and country, then by level its line type, current carrier or line status. Charged per check from your balance; the sandbox is free.',
 						routing: {
 							request: { method: 'POST', url: '/v1/phone' },
 							send: { preSend: [dropBlankFields] },
@@ -102,7 +102,7 @@ export class Prooftell implements INodeType {
 				name: 'level',
 				type: 'options',
 				description:
-					'How far to look, a ladder: basic, line type, current carrier, line status, fraud score. Each level includes the ones before it and is priced on its own; what is not offered for the number comes back as unavailable, at no cost.',
+					'How far to look, a ladder: basic, line type, current carrier, line status. Each level includes the ones before it and is priced on its own; what is not offered for the number comes back as unavailable, at no cost.',
 				// Alphabetical, as n8n's rules want: the ladder's order is in the description and each level names
 				// the one it builds on.
 				options: [
@@ -116,12 +116,6 @@ export class Prooftell implements INodeType {
 						value: 'current_carrier',
 						description:
 							'Line type, plus the carrier the number is on today and whether it was ported',
-					},
-					{
-						name: 'Fraud Score',
-						value: 'fraud_score',
-						description:
-							'Line status, plus a 0–100 fraud score with its risk level, the range’s service type and its premium-rate flags',
 					},
 					{
 						name: 'Line Status',

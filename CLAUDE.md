@@ -10,7 +10,7 @@ one, the keys, who signs in where and the test accounts are `../INTEGRATIONS.md`
 
 | Action (its name everywhere; a platform that forces Title Case keeps it in the description) | Call | Inputs |
 |---|---|---|
-| **Look up a phone number** | `POST /v1/phone` | `phone`; `country` (ISO 3166-1 alpha-2, for a national format); `level`: `basic`, `line_type` (default), `current_carrier`, `line_status`, `fraud_score` — labelled Basic, Line type, Current carrier, Line status, Fraud score |
+| **Look up a phone number** | `POST /v1/phone` | `phone`; `country` (ISO 3166-1 alpha-2, for a national format); `level`: `basic`, `line_type` (default), `current_carrier`, `line_status` — labelled Basic, Line type, Current carrier, Line status |
 | **Verify an email address** | `POST /v1/email` | `email`; `timeout` (ms, at most 45000) |
 | **Look up an IP address** | `POST /v1/ip` | `ip` |
 | **Assess the risk of an identity** | `POST /v1/assess` | any of `phone`, `email`, `ip` (one at least); `country`; `reference` |

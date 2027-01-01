@@ -4,7 +4,7 @@ ProofTell checks a phone number, an email address and an IP address, one at a ti
 risk score with a verdict and its reasons. Four modules do that in any scenario:
 
 - **Look up a phone number**: whether it is valid, its formats and its country and, by level, its line type, the
-  carrier it is on today, whether it is on the network right now, or its fraud score.
+  carrier it is on today, or whether it is on the network right now.
 - **Verify an email address**: whether its mailbox exists and accepts mail, with the reason and the flags
   (disposable, role account, free provider, catch-all).
 - **Look up an IP address**: whether it is a Tor exit, a VPN or a datacenter address, and its country, city and

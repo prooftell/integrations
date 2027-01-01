@@ -26,7 +26,7 @@
       "post": {
         "operationId": "LookUpPhoneNumber",
         "summary": "Look up a phone number",
-        "description": "Checks a phone number at the level you choose: Basic (free: valid or not, the formats and the country), Line type (the default: the line type and the carrier the number was allocated to), Current carrier (the carrier the number is on today and whether it was ported), Line status (whether the subscriber is on the network right now) and Fraud score (a 0 to 100 score with its risk level and the number's fraud flags). Each level includes the ones before it. Charged per check from your balance; the sandbox is free.",
+        "description": "Checks a phone number at the level you choose: Basic (free: valid or not, the formats and the country), Line type (the default: the line type and the carrier the number was allocated to), Current carrier (the carrier the number is on today and whether it was ported) and Line status (whether the subscriber is on the network right now). Each level includes the ones before it. Charged per check from your balance; the sandbox is free.",
         "x-ms-visibility": "important",
         "parameters": [
           {
@@ -194,8 +194,7 @@
             "basic",
             "line_type",
             "current_carrier",
-            "line_status",
-            "fraud_score"
+            "line_status"
           ],
           "default": "line_type",
           "x-ms-enum-values": [
@@ -214,10 +213,6 @@
             {
               "value": "line_status",
               "displayName": "Line status"
-            },
-            {
-              "value": "fraud_score",
-              "displayName": "Fraud score"
             }
           ],
           "x-ms-visibility": "important"
@@ -332,11 +327,6 @@
               "x-ms-summary": "Ported",
               "description": "Whether the number was ported away from the carrier it was allocated to."
             },
-            "ported_date": {
-              "type": "string",
-              "x-ms-summary": "Ported Date",
-              "description": "The last known port, when the level carries it."
-            },
             "line_type": {
               "type": "string",
               "x-ms-summary": "Line Type",
@@ -350,14 +340,14 @@
             "source": {
               "type": "string",
               "x-ms-summary": "Source",
-              "description": "line_status or fraud_score when the block was read from that level's answer."
+              "description": "line_status when the block was read from the line status's answer."
             }
           }
         },
         "line_status": {
           "type": "object",
           "x-ms-summary": "Line Status",
-          "description": "Network presence: whether the subscriber is on the mobile network right now. Present from the Line status level up.",
+          "description": "Network presence: whether the subscriber is on the mobile network right now. Present at the Line status level.",
           "properties": {
             "status": {
               "type": "string",
@@ -377,7 +367,7 @@
             "reason": {
               "type": "string",
               "x-ms-summary": "Reason",
-              "description": "Why not present or unknown: switched_off, unknown_subscriber, absent, call_barred, roaming_not_allowed, network_not_covered, fixed_line or presence_not_available."
+              "description": "Why not present or unknown: switched_off, unknown_subscriber, absent, call_barred, roaming_not_allowed, network_not_covered or fixed_line."
             },
             "covered": {
               "type": "boolean",
@@ -403,99 +393,6 @@
               "type": "string",
               "x-ms-summary": "Country Code",
               "description": "The two-letter country code of the network."
-            },
-            "source": {
-              "type": "string",
-              "x-ms-summary": "Source",
-              "description": "fraud_score when the block was read from the fraud score's answer."
-            }
-          }
-        },
-        "fraud_score": {
-          "type": "object",
-          "x-ms-summary": "Fraud Score Block",
-          "description": "Fraud intelligence for the number, with the network facts the lower levels show. Present at the Fraud score level.",
-          "properties": {
-            "status": {
-              "type": "string",
-              "x-ms-summary": "Status",
-              "description": "success, or error with a reason when the number could not be scored, which is free."
-            },
-            "reason": {
-              "type": "string",
-              "x-ms-summary": "Reason",
-              "description": "presence_not_available when the presence query was not possible for this number; the rest of the answer stands."
-            },
-            "score": {
-              "type": "integer",
-              "x-ms-summary": "Score",
-              "description": "The propensity-for-fraud score, 0 to 100: higher is riskier.",
-              "format": "int32"
-            },
-            "risk_level": {
-              "type": "string",
-              "x-ms-summary": "Risk Level",
-              "description": "low, medium (from 20) or high (from 50)."
-            },
-            "present": {
-              "type": "string",
-              "x-ms-summary": "Present",
-              "description": "Whether the subscriber is on the network right now: yes, no or unknown."
-            },
-            "ported": {
-              "type": "boolean",
-              "x-ms-summary": "Ported",
-              "description": "Whether the number was ported."
-            },
-            "ported_date": {
-              "type": "string",
-              "x-ms-summary": "Ported Date",
-              "description": "The last known port."
-            },
-            "network": {
-              "type": "string",
-              "x-ms-summary": "Network",
-              "description": "The current carrier."
-            },
-            "service_type": {
-              "type": "string",
-              "x-ms-summary": "Service Type",
-              "description": "The numbering range's service type: mobile, voip, premium_rate, satellite, machine_to_machine, freephone, geographic, msrn and others."
-            },
-            "line_type": {
-              "type": "string",
-              "x-ms-summary": "Line Type",
-              "description": "mobile or fixed_line."
-            },
-            "premium_rate": {
-              "type": "boolean",
-              "x-ms-summary": "Premium Rate",
-              "description": "Whether the number is premium-rate."
-            },
-            "voip": {
-              "type": "boolean",
-              "x-ms-summary": "VoIP",
-              "description": "Whether the number is a VoIP line."
-            },
-            "iprn": {
-              "type": "boolean",
-              "x-ms-summary": "IPRN",
-              "description": "Whether the number is flagged as an international premium-rate number used to test access."
-            },
-            "iprn_range": {
-              "type": "boolean",
-              "x-ms-summary": "IPRN Range",
-              "description": "Whether the number is in a range flagged for premium-rate fraud."
-            },
-            "msrn": {
-              "type": "boolean",
-              "x-ms-summary": "MSRN",
-              "description": "Whether the number is a mobile station roaming number advertised for roaming-call fraud."
-            },
-            "country_code": {
-              "type": "string",
-              "x-ms-summary": "Country Code",
-              "description": "The two-letter country code of the number."
             }
           }
         },
@@ -527,7 +424,7 @@
                 "reason": {
                   "type": "string",
                   "x-ms-summary": "Reason",
-                  "description": "Why the line did not run, when known: not_offered, not_offered_in_country, invalid_number, network_not_covered, fixed_line, presence_not_available or portability_not_available."
+                  "description": "Why the line did not run, when known: not_offered, not_offered_in_country, invalid_number, network_not_covered or fixed_line."
                 },
                 "cost": {
                   "type": "string",
@@ -549,7 +446,7 @@
                 "reason": {
                   "type": "string",
                   "x-ms-summary": "Reason",
-                  "description": "Why the line did not run, when known: not_offered, not_offered_in_country, invalid_number, network_not_covered, fixed_line, presence_not_available or portability_not_available."
+                  "description": "Why the line did not run, when known: not_offered, not_offered_in_country, invalid_number, network_not_covered or fixed_line."
                 },
                 "cost": {
                   "type": "string",
@@ -571,7 +468,7 @@
                 "reason": {
                   "type": "string",
                   "x-ms-summary": "Reason",
-                  "description": "Why the line did not run, when known: not_offered, not_offered_in_country, invalid_number, network_not_covered, fixed_line, presence_not_available or portability_not_available."
+                  "description": "Why the line did not run, when known: not_offered, not_offered_in_country, invalid_number, network_not_covered or fixed_line."
                 },
                 "cost": {
                   "type": "string",
@@ -593,29 +490,7 @@
                 "reason": {
                   "type": "string",
                   "x-ms-summary": "Reason",
-                  "description": "Why the line did not run, when known: not_offered, not_offered_in_country, invalid_number, network_not_covered, fixed_line, presence_not_available or portability_not_available."
-                },
-                "cost": {
-                  "type": "string",
-                  "x-ms-summary": "Cost",
-                  "description": "What the line cost, in US dollars with six decimals."
-                }
-              }
-            },
-            "fraud_score": {
-              "type": "object",
-              "x-ms-summary": "Fraud Score",
-              "description": "The fraud score line of the answer: whether it ran, why not, and what it cost.",
-              "properties": {
-                "status": {
-                  "type": "string",
-                  "x-ms-summary": "Status",
-                  "description": "ok when the line answered, with its cost; unavailable when it did not run."
-                },
-                "reason": {
-                  "type": "string",
-                  "x-ms-summary": "Reason",
-                  "description": "Why the line did not run, when known: not_offered, not_offered_in_country, invalid_number, network_not_covered, fixed_line, presence_not_available or portability_not_available."
+                  "description": "Why the line did not run, when known: not_offered, not_offered_in_country, invalid_number, network_not_covered or fixed_line."
                 },
                 "cost": {
                   "type": "string",

@@ -62,7 +62,7 @@ Each check is charged per check from your balance; the sandbox is free. The answ
 
 | Tool | Title | Call | Arguments |
 |---|---|---|---|
-| `look_up_phone_number` | Look up a phone number | `POST /v1/phone` | `phone` (required); `country`, for a number in national format; `level`: `basic`, `line_type` (the default), `current_carrier`, `line_status`, `fraud_score`, each including the ones before it |
+| `look_up_phone_number` | Look up a phone number | `POST /v1/phone` | `phone` (required); `country`, for a number in national format; `level`: `basic`, `line_type` (the default), `current_carrier`, `line_status`, each including the ones before it |
 | `verify_email_address` | Verify an email address | `POST /v1/email` | `email` (required); `timeout`, 1000 to 45000 ms |
 | `look_up_ip_address` | Look up an IP address | `POST /v1/ip` | `ip` (required) |
 | `assess_identity_risk` | Assess the risk of an identity | `POST /v1/assess` | any of `phone`, `email`, `ip` (one at least); `country`; `reference` |

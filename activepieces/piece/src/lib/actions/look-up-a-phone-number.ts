@@ -13,11 +13,11 @@ export const lookUpPhoneNumber = createAction({
   },
   displayName: 'Look up a phone number',
   description:
-    'Whether the number is valid, its formats and country, then by level its line type, current carrier, line status or fraud score. Charged per check from your balance; the sandbox is free.',
+    'Whether the number is valid, its formats and country, then by level its line type, current carrier or line status. Charged per check from your balance; the sandbox is free.',
   audience: 'both',
   aiMetadata: {
     description:
-      'Look up one phone number with ProofTell: validity, the E.164 and other formats, the country, and at the chosen level the line type, the carrier it is on today, whether it is on the network right now, or a 0–100 fraud score. To read a phone, an email and an IP together as one risk score, use Assess the risk of an identity instead. Above basic, a number that was judged is charged from the balance; basic and a number that could not be parsed are free; a retry is charged again.',
+      'Look up one phone number with ProofTell: validity, the E.164 and other formats, the country, and at the chosen level the line type, the carrier it is on today, or whether it is on the network right now. To read a phone, an email and an IP together as one risk score, use Assess the risk of an identity instead. Above basic, a number that was judged is charged from the balance; basic and a number that could not be parsed are free; a retry is charged again.',
   },
   props: {
     phone: Property.ShortText({
@@ -41,7 +41,6 @@ export const lookUpPhoneNumber = createAction({
           { label: 'Line type', value: 'line_type' },
           { label: 'Current carrier', value: 'current_carrier' },
           { label: 'Line status', value: 'line_status' },
-          { label: 'Fraud score', value: 'fraud_score' },
         ],
       },
     }),

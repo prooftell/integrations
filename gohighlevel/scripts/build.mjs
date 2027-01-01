@@ -28,7 +28,7 @@ const ACTIONS = [
   {
     check: 'phone',
     name: 'Look up a phone number',
-    description: 'Valid or not, the line type and country; above it, the current carrier, whether the line is live, or a fraud score.',
+    description: 'Valid or not, the line type and country; above it, the current carrier or whether the line is live.',
     inputs: [
       text('phone', 'Phone number', true, 'In international format (+44 7700 900123), or national with the country.', '{{contact.phone}}'),
       text('country', 'Country', false, 'The two-letter code (GB, US) of a number in national format.'),
@@ -36,15 +36,15 @@ const ACTIONS = [
         field: 'level', title: 'Level', required: false, fieldType: 'select', helpText: 'How deep the check goes: Line type when left empty.',
         options: [
           { label: 'Basic', value: 'basic' }, { label: 'Line type', value: 'line_type' }, { label: 'Current carrier', value: 'current_carrier' },
-          { label: 'Line status', value: 'line_status' }, { label: 'Fraud score', value: 'fraud_score' },
+          { label: 'Line status', value: 'line_status' },
         ],
       },
     ],
     sample: { valid: 'true', e164: '+447700900123', line_type: 'mobile', country_code: 'GB', original_carrier: 'EE', reason: '',
-      current_carrier: 'EE', ported: 'false', reachable: 'true', fraud_score: 12, risk_level: 'low', cost: '0.002500', prooftell_error: '' },
+      current_carrier: 'EE', ported: 'false', reachable: 'true', cost: '0.002500', prooftell_error: '' },
     outputs: [out('Valid', 'valid'), out('Number in E.164', 'e164'), out('Line type', 'line_type'), out('Country code', 'country_code'),
       out('Original carrier', 'original_carrier'), out('Why not valid', 'reason'), out('Current carrier', 'current_carrier'),
-      out('Ported', 'ported'), out('Reachable', 'reachable'), out('Fraud score', 'fraud_score', 'numerical'), out('Risk level', 'risk_level')],
+      out('Ported', 'ported'), out('Reachable', 'reachable')],
   },
   {
     check: 'email',

@@ -112,14 +112,13 @@ for (const [resource, expected] of Object.entries(operations)) {
 	});
 }
 
-test('phone: the five levels, alphabetical as n8n wants, line type the default', () => {
+test('phone: the four levels, alphabetical as n8n wants, line type the default', () => {
 	const level = shownFor('phone', 'lookup').find((p) => p.name === 'level');
 	assert.deepEqual(
 		level.options.map((o) => [o.name, o.value]),
 		[
 			['Basic', 'basic'],
 			['Current Carrier', 'current_carrier'],
-			['Fraud Score', 'fraud_score'],
 			['Line Status', 'line_status'],
 			['Line Type', 'line_type'],
 		],

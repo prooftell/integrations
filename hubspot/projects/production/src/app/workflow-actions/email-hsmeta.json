@@ -205,7 +205,7 @@
           "invalid_email": "The email address is missing or is not an email address.",
           "invalid_ip": "The IP address is missing or is not an IP address.",
           "invalid_country": "The country is not a two-letter ISO 3166-1 code.",
-          "invalid_level": "The level is not one of Basic, Line type, Current carrier, Line status or Fraud score.",
+          "invalid_level": "The level is not one of Basic, Line type, Current carrier or Line status.",
           "invalid_reference": "The reference is too long.",
           "bad_request": "Give a phone number, an email address or an IP address."
         }

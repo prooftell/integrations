@@ -25,7 +25,7 @@ charged per check from your balance; the sandbox is free.
 
 | Action | Call | Fields | What comes back in `msg.payload` |
 |---|---|---|---|
-| Look up a phone number | `POST /v1/phone` | Phone (required); Country, for a number in national format; Level: Basic, Line type (the default), Current carrier, Line status, Fraud score, each including the ones before it | `valid`, `line_type`, `e164`, the formats, `country_code`, `original_carrier`, the level's block, `cost` |
+| Look up a phone number | `POST /v1/phone` | Phone (required); Country, for a number in national format; Level: Basic, Line type (the default), Current carrier, Line status, each including the ones before it | `valid`, `line_type`, `e164`, the formats, `country_code`, `original_carrier`, the level's block, `cost` |
 | Verify an email address | `POST /v1/email` | Email (required); Timeout, 1000 to 45000 ms | `verdict` (deliverable, undeliverable, risky, unknown), `reason`, `flags`, `did_you_mean`, `cost` |
 | Look up an IP address | `POST /v1/ip` | IP address (required) | `is_tor`, `is_vpn`, `is_datacenter`, `is_anonymous`, `country_code`, `city`, `asn`, `as_org`, `cost` |
 | Assess the risk of an identity | `POST /v1/assess` | Any of Phone, Email, IP address (one at least); Country; Reference | `score` (0–100), `verdict` (allow, review, deny), `reasons[]`, `signals.*.result`, `cost` |
@@ -57,7 +57,7 @@ connection, paste a sandbox key, deploy, and click the inject node. "Assess the 
 
 With a `pt_test_` key every call is simulated, deterministic and free, and every documented answer can be reached:
 
-- `+447700900123` is a GB mobile; `+15005550002` is VoIP (fraud score: medium); `+15005550003` is not valid;
+- `+447700900123` is a GB mobile; `+15005550002` is VoIP; `+15005550003` is not valid;
   `+447700900005` is switched off (line status: not present).
 - `jane@example.com` is deliverable; `undeliverable@sandbox.prooftell.com`, `disposable@…`, `catchall@…`,
   `risky@…`, `role@…` and `greylisted@…` give that result.

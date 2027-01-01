@@ -25,7 +25,7 @@ How Attio's workflows treat a step, seen in the test workspace:
 - A step that ran costs one of Attio's own credits; a refused one costs none.
 - A value typed in a step's field counts once the field is left; until then the step says "This input is required".
 - A result with no value is not shown, so "Why the level is missing" says why a phone level did not answer
-  (`not_offered` in production for the fraud score).
+  (`not_offered_in_country` where line status does not run).
 - Attio refuses the UK's and France's numbers kept for drama (+447700900123): try the sandbox with +1 202 555 01xx.
 
 A block's, an extension's and an output's id never change once the app is published.

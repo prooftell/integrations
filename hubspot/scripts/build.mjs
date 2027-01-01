@@ -60,7 +60,7 @@ const ERRORS = {
   invalid_email: 'The email address is missing or is not an email address.',
   invalid_ip: 'The IP address is missing or is not an IP address.',
   invalid_country: 'The country is not a two-letter ISO 3166-1 code.',
-  invalid_level: 'The level is not one of Basic, Line type, Current carrier, Line status or Fraud score.',
+  invalid_level: 'The level is not one of Basic, Line type, Current carrier or Line status.',
   invalid_reference: 'The reference is too long.',
   bad_request: 'Give a phone number, an email address or an IP address.',
 }
@@ -73,7 +73,7 @@ const ACTIONS = [
     check: 'phone',
     name: 'Look up a phone number',
     description:
-      'Checks a phone number with ProofTell: valid or not, its line type and country; above the line type, its current carrier, whether the line is live, or a fraud score. Charged per check from your balance; the sandbox is free.',
+      'Checks a phone number with ProofTell: valid or not, its line type and country; above the line type, its current carrier or whether the line is live. Charged per check from your balance; the sandbox is free.',
     card: 'Look up a phone number with ProofTell',
     inputs: [
       input('phone', true),
@@ -88,7 +88,6 @@ const ACTIONS = [
             { value: 'line_type', label: 'Line type' },
             { value: 'current_carrier', label: 'Current carrier' },
             { value: 'line_status', label: 'Line status' },
-            { value: 'fraud_score', label: 'Fraud score' },
           ],
         },
         supportedValueTypes: ['STATIC_VALUE'],
@@ -111,8 +110,6 @@ const ACTIONS = [
       text('current_carrier'),
       text('ported'),
       text('reachable'),
-      number('fraud_score'),
-      text('risk_level'),
       text('cost'),
       text('prooftell_error'),
     ],
@@ -126,8 +123,6 @@ const ACTIONS = [
       current_carrier: 'Current carrier',
       ported: 'Ported',
       reachable: 'Reachable',
-      fraud_score: 'Fraud score',
-      risk_level: 'Risk level',
     },
   },
   {

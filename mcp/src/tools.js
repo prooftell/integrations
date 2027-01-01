@@ -5,7 +5,7 @@
 import { z } from 'zod'
 import { ApiError, request } from './api.js'
 
-const LEVELS = ['basic', 'line_type', 'current_carrier', 'line_status', 'fraud_score']
+const LEVELS = ['basic', 'line_type', 'current_carrier', 'line_status']
 
 /** A text argument: a required one must not be empty; an optional one may be, and is then not sent. */
 function text (max, description, required) {
@@ -30,10 +30,10 @@ export const TOOLS = [
     title: 'Look up a phone number',
     description:
       'Checks a phone number: valid or not, its formats and country, then by level its line type, the carrier it is ' +
-      'on today, whether it is live on the network, or a fraud score. The levels are a ladder, each including the ' +
-      'ones before it and priced on its own: basic, line_type (the default), current_carrier, line_status, ' +
-      'fraud_score; what is not offered for the number comes back as unavailable, at no cost. Charged per check from ' +
-      'your balance; the sandbox (a pt_test_ key) is free.',
+      'on today, or whether it is live on the network. The levels are a ladder, each including the ones before it ' +
+      'and priced on its own: basic, line_type (the default), current_carrier, line_status; what is not offered for ' +
+      'the number comes back as unavailable, at no cost. Charged per check from your balance; the sandbox (a ' +
+      'pt_test_ key) is free.',
     inputSchema: {
       phone: text(32, PHONE, true),
       country,

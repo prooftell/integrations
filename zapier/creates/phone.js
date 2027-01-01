@@ -2,13 +2,12 @@
 
 const { url, body } = require('../lib/api');
 
-// The five levels, named as on the site; each includes the ones before it.
+// The four levels, named as on the site; each includes the ones before it.
 const LEVELS = [
   { value: 'basic', sample: 'basic', label: 'Basic' },
   { value: 'line_type', sample: 'line_type', label: 'Line type' },
   { value: 'current_carrier', sample: 'current_carrier', label: 'Current carrier' },
   { value: 'line_status', sample: 'line_status', label: 'Line status' },
-  { value: 'fraud_score', sample: 'fraud_score', label: 'Fraud score' },
 ];
 
 const perform = async (z, bundle) => {
@@ -104,8 +103,7 @@ module.exports = {
           'How far to look; each level includes the ones before it. Basic is free: valid or not, the formats and ' +
           'the country. Line type adds the line type (mobile, fixed line, VoIP, toll-free, premium-rate) and the ' +
           'carrier the number was allocated to. Current carrier adds the carrier the number is on today and whether ' +
-          'it was ported. Line status adds whether the subscriber is on the network right now. Fraud score adds a ' +
-          "0 to 100 score with its risk level and the range's service type.",
+          'it was ported. Line status adds whether the subscriber is on the network right now.',
       },
     ],
     perform,
@@ -125,8 +123,6 @@ module.exports = {
       { key: 'current_carrier__ported', label: 'Ported', type: 'boolean' },
       { key: 'line_status__present', label: 'Present on the network', type: 'string' },
       { key: 'line_status__reason', label: 'Line status reason', type: 'string' },
-      { key: 'fraud_score__score', label: 'Fraud score', type: 'integer' },
-      { key: 'fraud_score__risk_level', label: 'Risk level', type: 'string' },
       { key: 'cost', label: 'Cost (USD)', type: 'string' },
     ],
   },

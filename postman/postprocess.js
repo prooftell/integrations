@@ -190,7 +190,7 @@ const collection = {
   info: {
     name: 'ProofTell API',
     description: [
-      'ProofTell checks a phone number, an email address and an IP address: one at a time, or together as a 0 to 100 risk score with a verdict and its reasons. Phone lookups come in five levels (basic, line type, current carrier, line status, fraud score); emails are verified down to the mailbox; IPs are read for Tor, VPN and datacenter use and their geography.',
+      'ProofTell checks a phone number, an email address and an IP address: one at a time, or together as a 0 to 100 risk score with a verdict and its reasons. Phone lookups come in four levels (basic, line type, current carrier, line status); emails are verified down to the mailbox; IPs are read for Tor, VPN and datacenter use and their geography.',
       versioning,
       `Every request but the rate card sends \`Authorization: Bearer {{api_key}}\`: set the collection variable \`api_key\`. ${KEY_HELP} The sandbox's documented inputs: \`+447700900123\` (a GB mobile), \`jane@example.com\` (deliverable), \`203.0.113.1\` (a clean US address), \`203.0.113.66\` (Tor); the sandbox answers 501 on the files endpoints.`,
       '`base_url` is `https://api.prooftell.com`. Money is a decimal string in USD, never a float. An error answers `{"error": {"code", "message"}}` under its HTTP status (401 `invalid_api_key`, 402 `insufficient_balance` with the amounts, 429 `rate_limited` with `retry_after`), and the test on every request fails with that code and message. The reference: ' + DOCS,

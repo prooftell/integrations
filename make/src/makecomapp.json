@@ -22,7 +22,7 @@
     "module": {
       "lookUpPhoneNumber": {
         "label": "Look up a phone number",
-        "description": "Checks a phone number: whether it is valid, its formats and its country and, by level, its line type, the carrier it is on today, whether it is on the network right now, or its fraud score. Charged per check from your balance; the sandbox is free.",
+        "description": "Checks a phone number: whether it is valid, its formats and its country and, by level, its line type, the carrier it is on today, or whether it is on the network right now. Charged per check from your balance; the sandbox is free.",
         "moduleType": "action",
         "actionCrud": "create",
         "connection": "prooftell",

@@ -5,7 +5,7 @@ export default Workflows.defineWorkflowBlock({
     id: "look-up-phone-number",
     title: "Look up a phone number",
     description:
-        "Checks a phone number with ProofTell: valid or not, its line type and country, and by level its current carrier, whether it is on the network, or a fraud score. Charged per check from your ProofTell balance; the sandbox is free.",
+        "Checks a phone number with ProofTell: valid or not, its line type and country, and by level its current carrier or whether it is on the network. Charged per check from your ProofTell balance; the sandbox is free.",
     configSchema: Workflows.ConfigSchema.struct({
         phone: Workflows.ConfigSchema.phoneNumber(),
         level: Workflows.ConfigSchema.stringEnum([
@@ -13,7 +13,6 @@ export default Workflows.defineWorkflowBlock({
             "line_type",
             "current_carrier",
             "line_status",
-            "fraud_score",
         ]).optional(),
     }),
 })
