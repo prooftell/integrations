@@ -209,8 +209,8 @@
             "status": "draft",
             "info": {
               "name": "Look up a phone number",
-              "description": "Valid or not, the line type and country; above it, the current carrier, whether the line is live, or a fraud score.",
-              "summary": "Valid or not, the line type and country; above it, the current carrier, whether the line is live, or a fraud score. Charged per check from your ProofTell balance; the sandbox is free.",
+              "description": "Valid or not, the line type and country; above it, the current carrier or whether the line is live.",
+              "summary": "Valid or not, the line type and country; above it, the current carrier or whether the line is live. Charged per check from your ProofTell balance; the sandbox is free.",
               "groupName": "ProofTell",
               "keywords": [
                 "ProofTell",
@@ -258,10 +258,6 @@
                   {
                     "label": "Line status",
                     "value": "line_status"
-                  },
-                  {
-                    "label": "Fraud score",
-                    "value": "fraud_score"
                   }
                 ]
               }
@@ -313,16 +309,6 @@
                 "fieldType": "string"
               },
               {
-                "name": "Fraud score",
-                "reference": "fraud_score",
-                "fieldType": "numerical"
-              },
-              {
-                "name": "Risk level",
-                "reference": "risk_level",
-                "fieldType": "string"
-              },
-              {
                 "name": "Cost (USD)",
                 "reference": "cost",
                 "fieldType": "string"
@@ -343,8 +329,6 @@
               "current_carrier": "EE",
               "ported": "false",
               "reachable": "true",
-              "fraud_score": 12,
-              "risk_level": "low",
               "cost": "0.002500",
               "prooftell_error": ""
             },

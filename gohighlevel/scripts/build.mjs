@@ -80,6 +80,7 @@ const ACTIONS = [
   },
 ]
 
+const kept = []
 for (const env of ['staging', 'production']) {
   const dir = join(here, env, 'src/modules/workflows/actions')
   mkdirSync(dir, { recursive: true })
@@ -88,30 +89,37 @@ for (const env of ['staging', 'production']) {
     const file = join(dir, key.replaceAll('_', '-') + '.json')
     let existing = null
     try { existing = JSON.parse(readFileSync(file, 'utf8')) } catch { /* new */ }
+    // A published version cannot be edited (the CLI refuses the push): it stays as the portal gave it, and only a draft
+    // is written. To change a published action: `ghl app actions new-version <key>` first, which puts a draft above it.
+    const versions = existing?.versions ?? []
+    const draft = versions.find(v => v.status !== 'published')
+    if (versions.length && !draft) { kept.push(`${env}/${key}`); continue }
+    const written = {
+      version: draft?.version ?? '1.0',
+      status: draft?.status ?? 'draft',
+      info: { name: a.name, description: a.description, summary: `${a.description} ${CHARGE}`, groupName: 'ProofTell', keywords: ['ProofTell', 'verify', 'validation'] },
+      inputs: a.inputs,
+      customVars: [...a.outputs, ...COMMON_OUT],
+      customVarsJson: a.sample,
+      payloadCustomizationType: 'default',
+      customizedPayload: {},
+      branchesConfig: {},
+      executionConfig: {
+        type: 'API',
+        url: `${API[env]}/integrations/sub-account/actions/${a.check}`,
+        method: 'POST',
+        headers: { 'X-ProofTell-Action-Secret': '${env:PROOFTELL_GHL_ACTION_SECRET}' },
+      },
+    }
     const doc = {
       $schema: '../../../../.ghl/schemas/ghl-workflow-action.schema.json',
       schemaVersion: 1,
       key,
       ...(existing?.templateId ? { templateId: existing.templateId } : {}),
-      versions: [{
-        version: existing?.versions?.[0]?.version ?? '1.0',
-        status: existing?.versions?.[0]?.status ?? 'draft', // the portal's: a published action changes through a new version
-        info: { name: a.name, description: a.description, summary: `${a.description} ${CHARGE}`, groupName: 'ProofTell', keywords: ['ProofTell', 'verify', 'validation'] },
-        inputs: a.inputs,
-        customVars: [...a.outputs, ...COMMON_OUT],
-        customVarsJson: a.sample,
-        payloadCustomizationType: 'default',
-        customizedPayload: {},
-        branchesConfig: {},
-        executionConfig: {
-          type: 'API',
-          url: `${API[env]}/integrations/sub-account/actions/${a.check}`,
-          method: 'POST',
-          headers: { 'X-ProofTell-Action-Secret': '${env:PROOFTELL_GHL_ACTION_SECRET}' },
-        },
-      }],
+      versions: versions.length ? versions.map(v => (v === draft ? written : v)) : [written],
     }
     writeFileSync(file, JSON.stringify(doc, null, 2) + '\n')
   }
 }
-console.log('the four actions written into staging/ and production/')
+console.log('the actions\' drafts written into staging/ and production/')
+if (kept.length) console.log(`published, left as they are: ${kept.join(', ')}`)
