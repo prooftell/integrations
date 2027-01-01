@@ -1,9 +1,11 @@
 # GoHighLevel: the ProofTell app
 
-An OAuth app for sub-accounts (locations) with a backend of ours (D190, the plan's §7): a location connects to a
-ProofTell organization from the dashboard (or the marketplace's install), and its workflows get the four checks as
-actions. The backend is the api's `prooftell.integrations` package; this folder is the app GoHighLevel hosts, as the
-`ghl` CLI (`@gohighlevel/marketplace-cli`) keeps it.
+An OAuth app for sub-accounts (locations) with a backend of ours (D190, the plan's §7): a sub-account connects to a
+ProofTell organization from the dashboard (or the marketplace's install), its workflows get the four checks as
+actions, and Check all contacts reads its contacts into a file whose results are saved on them as custom fields
+(the api's `GoHighLevelCrm`). The backend is the api's `prooftell.integrations` package; this folder is the app
+GoHighLevel hosts, as the `ghl` CLI (`@gohighlevel/marketplace-cli`) keeps it. The public app's listing and what its
+review asks for: `LISTING.md`.
 
 | Workspace | App | Listing | Its actions call | Redirect |
 |-----------|-----|---------|------------------|----------|
@@ -13,8 +15,10 @@ actions. The backend is the api's `prooftell.integrations` package; this folder 
 - **The addresses say `sub-account`, never GoHighLevel's name**: a white-label app's redirect (and webhook) URLs may
   not carry it. The api and the dashboard map the slug to the platform `gohighlevel`.
 - **Scopes**: `contacts.readonly`, `contacts.write`, `locations.readonly`, `locations/customFields.readonly`,
-  `locations/customFields.write`, `workflows.readonly` (the api's `GoHighLevelOAuth.SCOPES`).
-- **The actions** are written by `scripts/build.mjs` into both workspaces; never edit their JSON by hand. Each calls our
+  `locations/customFields.write`, `workflows.readonly` (the api's `GoHighLevelOAuth.SCOPES`). The last serves nothing
+  and leaves before the review, which wants each one shown in use (`LISTING.md`).
+- **The actions** are written by `scripts/build.mjs` into both workspaces, a draft version alone (a published one
+  stays as the portal has it); never edit their JSON by hand. Each calls our
   endpoint with the header `X-ProofTell-Action-Secret`, its value injected at push from `PROOFTELL_GHL_ACTION_SECRET`
   (lines 9 and 10 of `keys/gohighlevel.txt`, staging then production): how the api knows the request is GoHighLevel's.
   An action key is unique across the developer account, so production's are `prooftell_phone_lookup`,
@@ -42,7 +46,10 @@ npx -y -p @gohighlevel/marketplace-cli@1.1.0 ghl app validate --remote  # publis
 
 A push or a pull rewrites the action headers' value as `${remote}` (GoHighLevel keeps the secret): push after
 `build.mjs`, which writes the `${env:…}` reference again. **An action shows in a workflow's builder only once published**
-(`ghl app actions publish <key> --notes "…" --force`); staging's four are. To change a published action:
-`ghl app actions new-version <key>`, then `build.mjs`, push, publish. The staging app is live
+(`ghl app actions publish <key> --notes "…" --force`); staging's four are (the phone's at 1.1, without the fraud
+level, D269), production's four are drafts. To change a published action: `ghl app pull --force` first (a local file
+that differs from the portal's published version is refused), `ghl app actions new-version <key>`, then `build.mjs`,
+push, publish. From the Mac the CLI runs on forge, whose non-interactive shell has no `npx` on its path:
+`ssh forge 'export PATH=$HOME/.nvm/versions/node/v24.21.0/bin:$PATH; cd ~/projects/prooftell/integrations/gohighlevel/<workspace> && …'`. The staging app is live
 (1.0.0, private). A draft is installed by its version: the api adds `version_id` to the consent link whenever its secret holds `versionId`, which comes
 out once the app is live. The public app enters the marketplace's review with `ghl app publish`.
