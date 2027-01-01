@@ -9,8 +9,9 @@ in the text**: the app is white-label friendly, so an agency's customer reads it
 
 ## Before submitting
 
-- **Production has the app**: the api's production secret holds its keys, the four actions are published there, and one
-  real connection made in production (the sandbox sub-account, to a production organization of ours).
+- **Production has the app**, on request until the review (D274): the api's production secret holds its keys, the four
+  actions are published there, one ran in a workflow of the sandbox sub-account, and an uninstall there ended the
+  connection. Still to make in production: a live connection and a check of contacts, once the dashboard is deployed.
 - **Every permission is shown in use**, which is what the second video is for. Five serve today (the table below);
   `workflows.readonly` serves nothing and leaves the app first (`GoHighLevelOAuth.SCOPES`, both workspaces).
 - **Two videos**, as links: the whole path end to end, and why each permission is asked. Filmed as Attio's were (D274).

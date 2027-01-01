@@ -47,7 +47,7 @@ npx -y -p @gohighlevel/marketplace-cli@1.1.0 ghl app validate --remote  # publis
 A push or a pull rewrites the action headers' value as `${remote}` (GoHighLevel keeps the secret): push after
 `build.mjs`, which writes the `${env:…}` reference again. **An action shows in a workflow's builder only once published**
 (`ghl app actions publish <key> --notes "…" --force`); staging's four are (the phone's at 1.1, without the fraud
-level, D269), production's four are drafts. To change a published action: `ghl app pull --force` first (a local file
+level, D269), and production's four (1.0). To change a published action: `ghl app pull --force` first (a local file
 that differs from the portal's published version is refused), `ghl app actions new-version <key>`, then `build.mjs`,
 push, publish. From the Mac the CLI runs on forge, whose non-interactive shell has no `npx` on its path:
 `ssh forge 'export PATH=$HOME/.nvm/versions/node/v24.21.0/bin:$PATH; cd ~/projects/prooftell/integrations/gohighlevel/<workspace> && …'`. The staging app is live
