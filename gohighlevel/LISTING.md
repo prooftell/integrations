@@ -12,8 +12,10 @@ in the text**: the app is white-label friendly, so an agency's customer reads it
 - **Production has the app**, on request until the review (D274): the api's production secret holds its keys, the four
   actions are published there, one ran in a workflow of the sandbox sub-account, and an uninstall there ended the
   connection. Still to make in production: a live connection and a check of contacts, once the dashboard is deployed.
-- **Every permission is shown in use**, which is what the second video is for. Five serve today (the table below);
-  `workflows.readonly` serves nothing and leaves the app first (`GoHighLevelOAuth.SCOPES`, both workspaces).
+- **Every permission is shown in use**, which is what the second video is for: the five of the table below. A sixth,
+  `workflows.readonly`, served nothing and is gone from the api's list and from staging's app (1.1.0), where the
+  actions still list and run without it; **production's app still allows it**: taken out of `production/ghl-app.json`
+  and pushed before the review.
 - **Two videos**, as links: the whole path end to end, and why each permission is asked. Filmed as Attio's were (D274).
 - **A reviewer's access**: a ProofTell account with a balance, its sign-in given in the review's details alone.
 - Billing is **free** (D274): the text says what a check costs and where. External billing is not declared: it cannot
@@ -74,7 +76,6 @@ own.
 | `contacts.write` | Saving a check's results on each contact | The fields on a contact after the save |
 | `locations/customFields.readonly` | Finding the ProofTell fields again, and saying before a run what a save will fill | The estimate's sentence |
 | `locations/customFields.write` | Creating the ProofTell fields, once | The fields in the sub-account's settings |
-| `workflows.readonly` | Nothing: to remove before the review | |
 
 ## The review's details
 

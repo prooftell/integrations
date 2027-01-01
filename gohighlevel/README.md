@@ -15,8 +15,13 @@ review asks for: `LISTING.md`.
 - **The addresses say `sub-account`, never GoHighLevel's name**: a white-label app's redirect (and webhook) URLs may
   not carry it. The api and the dashboard map the slug to the platform `gohighlevel`.
 - **Scopes**: `contacts.readonly`, `contacts.write`, `locations.readonly`, `locations/customFields.readonly`,
-  `locations/customFields.write`, `workflows.readonly` (the api's `GoHighLevelOAuth.SCOPES`). The last serves nothing
-  and leaves before the review, which wants each one shown in use (`LISTING.md`).
+  `locations/customFields.write` (the api's `GoHighLevelOAuth.SCOPES`, pinned by its test): each for a thing the app
+  does, since the review wants every one shown in use (`LISTING.md`). The workflow actions need none. Production's
+  app still allows `workflows.readonly` too, until its file is pushed without it.
+- **A live version's scopes and redirects are locked**: `ghl app draft` makes a draft version, `ghl app pull --version
+  <its id> --force` points the workspace at it, then the edit in `ghl-app.json`, `ghl app push`, and `ghl app publish
+  --version <x.y.z> --agency-notes "…" --force`; the version takes the app's id back, so `ghl app pull --force` once
+  more. A sub-account gets the new scopes at its next install: uninstall there, then connect again.
 - **The actions** are written by `scripts/build.mjs` into both workspaces, a draft version alone (a published one
   stays as the portal has it); never edit their JSON by hand. Each calls our
   endpoint with the header `X-ProofTell-Action-Secret`, its value injected at push from `PROOFTELL_GHL_ACTION_SECRET`
@@ -51,5 +56,5 @@ level, D269), and production's four (1.0). To change a published action: `ghl ap
 that differs from the portal's published version is refused), `ghl app actions new-version <key>`, then `build.mjs`,
 push, publish. From the Mac the CLI runs on forge, whose non-interactive shell has no `npx` on its path:
 `ssh forge 'export PATH=$HOME/.nvm/versions/node/v24.21.0/bin:$PATH; cd ~/projects/prooftell/integrations/gohighlevel/<workspace> && …'`. The staging app is live
-(1.0.0, private). A draft is installed by its version: the api adds `version_id` to the consent link whenever its secret holds `versionId`, which comes
+(1.1.0, private). A draft is installed by its version: the api adds `version_id` to the consent link whenever its secret holds `versionId`, which comes
 out once the app is live. The public app enters the marketplace's review with `ghl app publish`.
