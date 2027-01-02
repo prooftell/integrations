@@ -37,7 +37,7 @@ and the api's messages say LeadConnector, and the guide lives at an address and 
 | Categories (one to three) | data management; workflow automation; lead generation |
 | Logo | `../hubspot/assets/listing-icon-800.png` (the mark alone, 800 × 800) |
 | Support email | support@prooftell.com |
-| Website, documentation | `https://prooftell.com`, `https://prooftell.com/integrations#sub-account` (the guide's section: written, on the site's branch `sub-account-guide` until Adil's yes; it names LeadConnector, never the platform) |
+| Website, documentation | `https://prooftell.com`, `https://prooftell.com/integrations#sub-account` (the guide's section, live; it names LeadConnector, never the platform) |
 | Terms, privacy | `https://prooftell.com/terms`, `https://prooftell.com/privacy` |
 
 ## Description (300 to 5,000 characters)
