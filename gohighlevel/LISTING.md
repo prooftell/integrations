@@ -13,6 +13,9 @@ and the api's messages say LeadConnector, and the guide lives at an address and 
 
 ## Before submitting
 
+- **The draft is filled in** (2027-01-02) from this file, with the CLI: the tagline, the company, the website, the
+  categories, the support details and the guide's address, the description, the logo and the five pictures;
+  `ghl app validate --remote` passes every check. A change here is set again there the same day.
 - **Production has the app**, on request until the review (D274): the api's production secret holds its keys, the four
   actions are published there, one ran in a workflow of the sandbox sub-account, and an uninstall there ended the
   connection. The check of every contact ran there too (2027-01-02), on a live connection of the sandbox sub-account, left in place.
@@ -65,8 +68,8 @@ own.
 ## Preview images
 
 Five, `assets/listing-1.png` to `listing-5.png`, drawn by `scripts/listing.cjs` from `scripts/listing.html`, uploaded
-with `ghl app media upload <files> --profile sub-account`. The CLI's rules: 600 to 1000 pixels wide, between 1.5:1 and
-1.8:1, under 5 MB, PNG or JPEG, three to nine for the sub-account profile; they are 960 × 540. The CRM's screens are
+with `ghl app media upload <files>` to the listing's one profile (no separate sub-account profile is enabled). The
+CLI's rules: 600 to 1000 pixels wide, between 1.5:1 and 1.8:1, under 5 MB, PNG or JPEG, nine at most; they are 960 × 540. The CRM's screens are
 redrawn, not captured: a capture would carry the platform's look, which a white-label listing may not show. The logo:
 square, 400 to 800 pixels, under 512 KB.
 
