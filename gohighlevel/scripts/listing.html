@@ -1,0 +1,470 @@
+<!doctype html>
+<!-- The source of the listing's five pictures (scripts/listing.cjs renders them, 960 x 540: the marketplace takes 600 to
+     1000 pixels wide, between 1.5:1 and 1.8:1). The app is white-label (D275): the CRM's screens are redrawn, not
+     captured, and carry no name, logo or look of the platform or of its maker; the text says "your CRM". The people and
+     the sub-account are made up, every field and value is one the integration saves, and no picture carries a price (D38). -->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            @font-face {
+                font-family: Geist;
+                src: url("../../../design/system/fonts/Geist-Variable.woff2") format("woff2");
+                font-weight: 100 900;
+            }
+            * {
+                box-sizing: border-box;
+                margin: 0;
+            }
+            body {
+                background: #0e1530;
+                font-family: Geist, sans-serif;
+                -webkit-font-smoothing: antialiased;
+            }
+            svg.i {
+                width: 1.2em;
+                height: 1.2em;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                flex: none;
+            }
+
+            /* A picture: the words on the left, a window on the right, running off the bottom edge. */
+            .scene {
+                position: relative;
+                width: 1440px;
+                height: 810px;
+                overflow: hidden;
+                background: #0e1530;
+                color: #fff;
+            }
+            .shape,
+            .brand,
+            .copy,
+            .win,
+            .note {
+                position: absolute;
+            }
+            .brand {
+                height: 38px;
+                left: 64px;
+                top: 60px;
+            }
+            .copy {
+                left: 64px;
+                top: 232px;
+                width: 410px;
+            }
+            h1 {
+                font-size: 62px;
+                line-height: 65px;
+                font-weight: 650;
+                letter-spacing: -0.038em;
+            }
+            .lead {
+                margin-top: 26px;
+                font-size: 29px;
+                line-height: 41px;
+                color: #b4bdd2;
+            }
+            .win {
+                left: 520px;
+                top: 84px;
+                width: 872px;
+                height: 800px;
+                background: #fff;
+                color: #1c2233;
+                border-radius: 18px;
+                overflow: hidden;
+                box-shadow: 0 30px 80px rgba(3, 7, 24, 0.55);
+                font-size: 25px;
+                line-height: 32px;
+            }
+            .bar {
+                height: 74px;
+                border-bottom: 1px solid #e1e5ec;
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding: 0 28px;
+                font-weight: 620;
+                font-size: 26px;
+                white-space: nowrap;
+            }
+            .bar i {
+                font-style: normal;
+                font-weight: 450;
+                color: #677084;
+            }
+            .bar .end {
+                margin-left: auto;
+                display: flex;
+                gap: 12px;
+                align-items: center;
+            }
+            .b {
+                height: 50px;
+                padding: 0 20px;
+                border-radius: 11px;
+                border: 1.5px solid #cfd5df;
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                font-weight: 600;
+                font-size: 23px;
+                white-space: nowrap;
+                background: #fff;
+            }
+            .b.go {
+                background: #2458e6;
+                border-color: #2458e6;
+                color: #fff;
+            }
+            .b.quiet {
+                border-color: transparent;
+                color: #b3261e;
+                padding: 0 8px;
+            }
+
+            /* A workflow, as any CRM draws one */
+            .canvas {
+                position: absolute;
+                inset: 74px 0 0 0;
+                background-color: #f5f7fa;
+                background-image: radial-gradient(#d3d9e3 1.6px, transparent 1.6px);
+                background-size: 26px 26px;
+            }
+            .node {
+                position: absolute;
+                height: 84px;
+                padding: 0 24px 0 18px;
+                background: #fff;
+                border: 1.5px solid #d5dbe5;
+                border-radius: 15px;
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                font-size: 23px;
+                font-weight: 600;
+                white-space: nowrap;
+                box-shadow: 0 3px 10px rgba(20, 30, 60, 0.07);
+            }
+            .node small {
+                display: block;
+                font-size: 20px;
+                line-height: 24px;
+                font-weight: 450;
+                color: #677084;
+            }
+            .node.ours {
+                border-color: #2458e6;
+                box-shadow: 0 0 0 5px rgba(36, 88, 230, 0.13);
+            }
+            .tile {
+                width: 50px;
+                height: 50px;
+                border-radius: 12px;
+                display: grid;
+                place-items: center;
+                flex: none;
+                background: #eef1f6;
+                color: #475069;
+            }
+            .tile.ours {
+                background: #eaf0ff;
+            }
+            .wire {
+                position: absolute;
+                background: #b9c1cf;
+            }
+            .tag {
+                position: absolute;
+                height: 40px;
+                padding: 0 15px;
+                border-radius: 20px;
+                background: #e6eaf1;
+                color: #3a4358;
+                font-size: 21px;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                white-space: nowrap;
+            }
+            .tag.yes {
+                background: #dff3ea;
+                color: #17694a;
+            }
+            .panel {
+                position: absolute;
+                top: 74px;
+                right: 0;
+                bottom: 0;
+                background: #fff;
+                border-left: 1px solid #e1e5ec;
+                padding: 26px 22px 0;
+            }
+            .panel h3 {
+                font-size: 26px;
+                font-weight: 650;
+            }
+            .find {
+                margin: 18px 0 24px;
+                height: 54px;
+                border: 1.5px solid #cfd5df;
+                border-radius: 11px;
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                padding: 0 15px;
+                color: #1c2233;
+            }
+            .find svg.i {
+                color: #8791a5;
+            }
+            .over {
+                font-size: 19px;
+                font-weight: 650;
+                letter-spacing: 0.07em;
+                text-transform: uppercase;
+                color: #677084;
+                margin-bottom: 10px;
+            }
+            .act {
+                height: 72px;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                border-top: 1px solid #e8ebf1;
+                font-size: 22px;
+                font-weight: 560;
+                white-space: nowrap;
+            }
+            .out {
+                display: flex;
+                align-items: center;
+                height: 52px;
+                border-top: 1px solid #e8ebf1;
+                font-size: 22px;
+                white-space: nowrap;
+            }
+            .out code,
+            .field code {
+                font-family: ui-monospace, "SF Mono", Menlo, monospace;
+                font-size: 20px;
+                color: #475069;
+            }
+            .out b {
+                margin-left: auto;
+                font-weight: 600;
+            }
+
+            /* What the picture points at */
+            .lit {
+                border-radius: 12px;
+                background: #f3f6ff;
+                box-shadow: 0 0 0 3.5px #2458e6;
+            }
+            .note {
+                height: 56px;
+                padding: 0 24px 0 19px;
+                background: #2458e6;
+                color: #fff;
+                border-radius: 28px;
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                font-size: 25px;
+                font-weight: 600;
+                white-space: nowrap;
+                box-shadow: 0 8px 24px rgba(20, 40, 120, 0.35);
+            }
+
+            /* The ProofTell dashboard */
+            .side {
+                position: absolute;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: 216px;
+                background: #f3f5f8;
+                border-right: 1px solid #e1e5ec;
+                padding: 26px 12px;
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                font-size: 22px;
+                font-weight: 520;
+                color: #475069;
+            }
+            .side img {
+                height: 31px;
+                align-self: flex-start;
+                margin: 0 0 24px 10px;
+            }
+            .side span {
+                height: 50px;
+                border-radius: 10px;
+                padding: 0 12px;
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                white-space: nowrap;
+            }
+            .side .on {
+                background: #fff;
+                color: #1c2233;
+                box-shadow: 0 0 0 1px #dfe4ec;
+            }
+            .page {
+                position: absolute;
+                left: 216px;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                background: #f8f9fb;
+                padding: 36px 34px;
+            }
+            .page h2 {
+                font-size: 33px;
+                line-height: 42px;
+                font-weight: 650;
+                letter-spacing: -0.02em;
+            }
+            .page p {
+                color: #677084;
+            }
+            .card {
+                background: #fff;
+                border: 1.5px solid #dbe1ea;
+                border-radius: 16px;
+                padding: 28px 30px;
+            }
+            .badge {
+                height: 38px;
+                padding: 0 14px;
+                border-radius: 19px;
+                background: #eaf0ff;
+                color: #1c49c4;
+                font-size: 21px;
+                font-weight: 620;
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+            }
+            .badge.ok {
+                background: #dff3ea;
+                color: #17694a;
+            }
+            .pick {
+                flex: 1;
+                min-width: 0;
+                border: 2.5px solid #2458e6;
+                background: #f3f6ff;
+                border-radius: 14px;
+                padding: 16px 16px;
+                display: flex;
+                gap: 12px;
+                align-items: flex-start;
+                font-size: 22px;
+                font-weight: 620;
+                white-space: nowrap;
+            }
+            .pick small {
+                display: block;
+                font-weight: 450;
+                font-size: 20px;
+                line-height: 26px;
+                color: #677084;
+            }
+            .tick {
+                width: 28px;
+                height: 28px;
+                margin-top: 1px;
+                border-radius: 8px;
+                background: #2458e6;
+                color: #fff;
+                display: grid;
+                place-items: center;
+                flex: none;
+            }
+            .tick svg.i {
+                width: 20px;
+                height: 20px;
+                stroke-width: 3.2;
+            }
+            .count {
+                display: flex;
+                gap: 64px;
+                margin-bottom: 20px;
+            }
+            .count div {
+                font-size: 36px;
+                line-height: 42px;
+                font-weight: 650;
+            }
+            .count small {
+                display: block;
+                font-size: 21px;
+                line-height: 26px;
+                font-weight: 500;
+                color: #677084;
+            }
+
+            /* A contact, as any CRM shows one */
+            .who {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                padding: 30px 34px 26px;
+                border-bottom: 1px solid #e1e5ec;
+            }
+            .face {
+                width: 76px;
+                height: 76px;
+                border-radius: 50%;
+                background: #e3e9f8;
+                color: #2a4fb8;
+                display: grid;
+                place-items: center;
+                font-size: 29px;
+                font-weight: 650;
+                flex: none;
+            }
+            .who b {
+                display: block;
+                font-size: 31px;
+                line-height: 38px;
+                font-weight: 650;
+            }
+            .who small {
+                font-size: 23px;
+                color: #677084;
+            }
+            .group {
+                padding: 24px 34px 0;
+            }
+            .field {
+                display: flex;
+                align-items: center;
+                height: 57px;
+                border-top: 1px solid #e8ebf1;
+                white-space: nowrap;
+            }
+            .field span {
+                width: 370px;
+                flex: none;
+                color: #475069;
+            }
+            .field b {
+                font-weight: 600;
+            }
+        </style>
+    </head>
+    <body>
+        <svg width="0" height="0" style="position: absolute"><!--ICONS--></svg>
+        <!--SCENES-->
+    </body>
+</html>

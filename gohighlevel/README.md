@@ -14,6 +14,12 @@ review asks for: `LISTING.md`.
 
 - **The addresses say `sub-account`, never GoHighLevel's name**: a white-label app's redirect (and webhook) URLs may
   not carry it. The api and the dashboard map the slug to the platform `gohighlevel`.
+- **Nothing a user of the app reads names GoHighLevel or HighLevel** (D275): the dashboard's card and connect page, the
+  api's messages, the site's guide (`/integrations#sub-account`), the listing, its pictures and the videos say "your
+  CRM" or LeadConnector, the name the marketplace's rules allow, and show no logo of either. This folder, the code and
+  the logs keep the name: none is shown to a user. The api's `WhiteLabelTest` and the dashboard's spec hold it.
+- **The listing's pictures**: `scripts/listing.cjs` draws `assets/listing-1.png` to `-5.png` from `scripts/listing.html`
+  (`NODE_PATH=<playwright's node_modules> CH=<chromium> node scripts/listing.cjs`); the rules they follow: `LISTING.md`.
 - **Scopes**: `contacts.readonly`, `contacts.write`, `locations.readonly`, `locations/customFields.readonly`,
   `locations/customFields.write` (the api's `GoHighLevelOAuth.SCOPES`, pinned by its test): each for a thing the app
   does, since the review wants every one shown in use (`LISTING.md`). The workflow actions need none. Both apps allow these

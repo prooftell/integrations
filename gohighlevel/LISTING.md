@@ -4,8 +4,12 @@ What goes into the listing of the production app (ProofTell, 6aedd79314f3ff12d05
 the `ghl` CLI from `production/` (`ghl app basic-info`, `profiles`, `support`, `media upload`, `review-details`;
 `ghl app validate --remote` says what is missing) and submitted with `ghl app publish`, on Adil's yes. A draft until
 then: nothing here is public. The words follow the workspace's plan (`../../plans/2026-10-31-integrations.md` §7.7) and
-the voice of the design system; no price (D38), the levels' provider never named (D68), and **the platform never named
-in the text**: the app is white-label friendly, so an agency's customer reads it under the agency's own brand.
+the voice of the design system; no price (D38), the levels' provider never named (D68), and **the platform never named,
+here or anywhere a user of the app looks** (D275): the app is white-label, so an agency's customer meets it under the
+agency's own brand. The marketplace's review guidelines (1.2, 2.4, 3.1) cover the listing, the pictures, the videos,
+the consent and setup pages and the documentation the listing links to; they allow "your CRM" and "LeadConnector" in
+the platform's place, and no logo or look of the platform or of its maker. So the dashboard's card, its connect page
+and the api's messages say LeadConnector, and the guide lives at an address and in words without the name.
 
 ## Before submitting
 
@@ -30,7 +34,7 @@ in the text**: the app is white-label friendly, so an agency's customer reads it
 | Categories (one to three) | data management; workflow automation; lead generation |
 | Logo | `../hubspot/assets/listing-icon-800.png` (the mark alone, 800 × 800) |
 | Support email | support@prooftell.com |
-| Website, documentation | `https://prooftell.com`, `https://prooftell.com/integrations#sub-account` (the guide's section, to write: its address does not carry the platform's name) |
+| Website, documentation | `https://prooftell.com`, `https://prooftell.com/integrations#sub-account` (the guide's section: written, on the site's branch `sub-account-guide` until Adil's yes; it names LeadConnector, never the platform) |
 | Terms, privacy | `https://prooftell.com/terms`, `https://prooftell.com/privacy` |
 
 ## Description (300 to 5,000 characters)
@@ -58,12 +62,18 @@ fields on them, to save the results. The sub-account's custom fields, to create 
 sub-account's name, to show which one is connected. It creates no contact, deletes none, and changes no field but its
 own.
 
-## Preview images (up to nine; none is made yet)
+## Preview images
 
-1. A workflow with "Look up a phone number" and its outputs in the next step.
-2. An If/Else on the email's verdict.
+Five, `assets/listing-1.png` to `listing-5.png`, drawn by `scripts/listing.cjs` from `scripts/listing.html`, uploaded
+with `ghl app media upload <files> --profile sub-account`. The CLI's rules: 600 to 1000 pixels wide, between 1.5:1 and
+1.8:1, under 5 MB, PNG or JPEG, three to nine for the sub-account profile; they are 960 × 540. The CRM's screens are
+redrawn, not captured: a capture would carry the platform's look, which a white-label listing may not show. The logo:
+square, 400 to 800 pixels, under 512 KB.
+
+1. The four actions in a workflow's list of actions.
+2. An If/Else on the email's result, and what the action returns.
 3. The dashboard's Integrations page with the sub-account connected.
-4. The file of all contacts with the estimate before the run, and what a save sets off.
+4. The file of all contacts before the run: the checks chosen, what a save will do. No price (D38).
 5. A contact's ProofTell fields after the save.
 
 ## The permissions, and what shows each in use
