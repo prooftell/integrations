@@ -22,8 +22,14 @@ and the api's messages say LeadConnector, and the guide lives at an address and 
 - **Every permission is shown in use**, which is what the second video is for: the five of the table below, which are
   all the api asks for and all both apps allow. A sixth, `workflows.readonly`, served nothing and is gone: the actions
   list and run without it.
-- **Two videos**, as links: the whole path end to end, and why each permission is asked. Filmed as Attio's were (D274).
-- **A reviewer's access**: a ProofTell account with a balance, its sign-in given in the review's details alone.
+- **The demo**, a Loom link (the review guidelines, 4.1, name Loom; D276): the whole path end to end, filmed with the
+  root's `tools/film.cjs` from the reviewer's account, the CRM opened at its white-label address
+  (`app.leadconnectorhq.com`) so that no frame names the platform. The submission form has a second field, why each
+  permission is asked: a short cut of the same scenes, each permission captioned at the moment it serves.
+- **A reviewer's access**: a ProofTell account of its own (D276; the root's notes name it, never this repo), with the
+  evaluation credit, its sign-in given in the review's details alone.
+- **The install page is the white-label one** (`marketplace.leadconnectorhq.com/oauth/chooselocation`): it says "the
+  CRM" where the standard address names the platform. The api opens it, and a link sent on request is written on it.
 - Billing is **free** (D274): the text says what a check costs and where. External billing is not declared: it cannot
   be undone once the app is live, and an agency cannot resell an app that has it.
 
@@ -93,7 +99,8 @@ square, 400 to 800 pixels, under 512 KB.
 
 | Field | Value |
 |-------|-------|
-| End-to-end video | to film: connect from the dashboard, a workflow with two actions run on a contact, Check all contacts, the save, the fields on a contact |
-| Permissions video | to film: the table above, each permission at the moment it serves |
+| End-to-end video | the demo (its scenes below), on Loom |
+| Permissions video | its short cut, on Loom: the table above, each permission at the moment it serves |
 | Test credentials | the reviewer's ProofTell account (in the review's details, never here) |
+| The demo's scenes | 1 Install: the install page, the sub-account chosen, the five permissions, Allow. 2 Connect: ProofTell's page, the organization, Live; the card names the sub-account (`locations.readonly`). 3 A workflow: a ProofTell action added, its input mapped to the contact's email, an If/Else on its result, a test on a contact, the step's answer in the log. 4 A refusal: the same step on a contact with no email, the message saying what is missing, nothing charged. 5 Check all contacts: the file made from the contacts (`contacts.readonly`), the checks chosen, the estimate and what a save will fill (`locations/customFields.readonly`), the run. 6 Save the results: Write results; in the CRM, the ProofTell fields in the settings (`locations/customFields.write`) and on a contact (`contacts.write`); a second save updates the same fields. 7 Disconnect on the card, the workflow's step then answering that the sub-account is not connected; installed again, then uninstalled in the CRM. Each scene is one short script run against the filming browser, tried off camera first; the captions say "your CRM" or LeadConnector |
 | Notes (at most 500 characters) | ProofTell is a paid verification service: the app is free and needs a ProofTell account, whose prepaid balance pays each check; the test account has a balance. Connect the sub-account from Integrations in the ProofTell dashboard, or install from here and sign in. A sandbox connection returns simulated results at no cost. |
