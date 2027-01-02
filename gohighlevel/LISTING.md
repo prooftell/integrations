@@ -11,7 +11,7 @@ in the text**: the app is white-label friendly, so an agency's customer reads it
 
 - **Production has the app**, on request until the review (D274): the api's production secret holds its keys, the four
   actions are published there, one ran in a workflow of the sandbox sub-account, and an uninstall there ended the
-  connection. Still to make in production: a live connection and a check of contacts, once the dashboard is deployed.
+  connection. The check of every contact ran there too (2027-01-02), on a live connection of the sandbox sub-account, left in place.
 - **Every permission is shown in use**, which is what the second video is for: the five of the table below, which are
   all the api asks for and all both apps allow. A sixth, `workflows.readonly`, served nothing and is gone: the actions
   list and run without it.
