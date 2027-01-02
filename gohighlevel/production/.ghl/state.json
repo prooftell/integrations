@@ -53,8 +53,7 @@
           "contacts.write",
           "locations.readonly",
           "locations/customFields.readonly",
-          "locations/customFields.write",
-          "workflows.readonly"
+          "locations/customFields.write"
         ],
         "redirectUris": [
           "https://app.prooftell.com/integrations/sub-account/callback"
