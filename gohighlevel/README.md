@@ -16,8 +16,8 @@ review asks for: `LISTING.md`.
   not carry it. The api and the dashboard map the slug to the platform `gohighlevel`.
 - **Scopes**: `contacts.readonly`, `contacts.write`, `locations.readonly`, `locations/customFields.readonly`,
   `locations/customFields.write` (the api's `GoHighLevelOAuth.SCOPES`, pinned by its test): each for a thing the app
-  does, since the review wants every one shown in use (`LISTING.md`). The workflow actions need none. Production's
-  app still allows `workflows.readonly` too, until its file is pushed without it.
+  does, since the review wants every one shown in use (`LISTING.md`). The workflow actions need none. Both apps allow these
+  five and nothing more.
 - **A live version's scopes and redirects are locked**: `ghl app draft` makes a draft version, `ghl app pull --version
   <its id> --force` points the workspace at it, then the edit in `ghl-app.json`, `ghl app push`, and `ghl app publish
   --version <x.y.z> --agency-notes "…" --force`; the version takes the app's id back, so `ghl app pull --force` once

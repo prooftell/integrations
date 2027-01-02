@@ -12,10 +12,9 @@ in the text**: the app is white-label friendly, so an agency's customer reads it
 - **Production has the app**, on request until the review (D274): the api's production secret holds its keys, the four
   actions are published there, one ran in a workflow of the sandbox sub-account, and an uninstall there ended the
   connection. Still to make in production: a live connection and a check of contacts, once the dashboard is deployed.
-- **Every permission is shown in use**, which is what the second video is for: the five of the table below. A sixth,
-  `workflows.readonly`, served nothing and is gone from the api's list and from staging's app (1.1.0), where the
-  actions still list and run without it; **production's app still allows it**: taken out of `production/ghl-app.json`
-  and pushed before the review.
+- **Every permission is shown in use**, which is what the second video is for: the five of the table below, which are
+  all the api asks for and all both apps allow. A sixth, `workflows.readonly`, served nothing and is gone: the actions
+  list and run without it.
 - **Two videos**, as links: the whole path end to end, and why each permission is asked. Filmed as Attio's were (D274).
 - **A reviewer's access**: a ProofTell account with a balance, its sign-in given in the review's details alone.
 - Billing is **free** (D274): the text says what a check costs and where. External billing is not declared: it cannot
