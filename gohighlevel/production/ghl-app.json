@@ -4,8 +4,8 @@
   "appId": "6aedd79314f3ff12d05de224",
   "versionId": "6aedd79314f3ff12d05de224",
   "createdAt": "2026-11-06T13:35:15.366Z",
-  "version": "draft",
-  "status": "draft",
+  "version": "1.0.0",
+  "status": "review",
   "appType": "standard",
   "basicInfo": {
     "name": "ProofTell",
