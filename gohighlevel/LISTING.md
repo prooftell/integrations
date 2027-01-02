@@ -22,7 +22,7 @@ and the api's messages say LeadConnector, and the guide lives at an address and 
 - **Every permission is shown in use**, which is what the second video is for: the five of the table below, which are
   all the api asks for and all both apps allow. A sixth, `workflows.readonly`, served nothing and is gone: the actions
   list and run without it.
-- **The demo**, unlisted on YouTube (D279: the review guidelines, 4.1, name Loom, whose free plan takes no uploaded
+- **The demo**, unlisted on YouTube (D280: the review guidelines, 4.1, name Loom, whose free plan takes no uploaded
   file; the marketplace's own tool takes any https link; the links are in the root's plan): the whole path end to end, filmed with the
   root's `tools/film.cjs` from the reviewer's account, the CRM opened at its white-label address
   (`app.leadconnectorhq.com`) so that no frame names the platform. The submission form has a second field, why each
