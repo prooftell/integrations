@@ -22,7 +22,8 @@ and the api's messages say LeadConnector, and the guide lives at an address and 
 - **Every permission is shown in use**, which is what the second video is for: the five of the table below, which are
   all the api asks for and all both apps allow. A sixth, `workflows.readonly`, served nothing and is gone: the actions
   list and run without it.
-- **The demo**, a Loom link (the review guidelines, 4.1, name Loom; D276): the whole path end to end, filmed with the
+- **The demo**, unlisted on YouTube (D279: the review guidelines, 4.1, name Loom, whose free plan takes no uploaded
+  file; the marketplace's own tool takes any https link; the links are in the root's plan): the whole path end to end, filmed with the
   root's `tools/film.cjs` from the reviewer's account, the CRM opened at its white-label address
   (`app.leadconnectorhq.com`) so that no frame names the platform. The submission form has a second field, why each
   permission is asked: a short cut of the same scenes, each permission captioned at the moment it serves.
@@ -99,8 +100,8 @@ square, 400 to 800 pixels, under 512 KB.
 
 | Field | Value |
 |-------|-------|
-| End-to-end video | the demo (its scenes below), on Loom |
-| Permissions video | its short cut, on Loom: the table above, each permission at the moment it serves |
+| End-to-end video | the demo (its scenes below), unlisted on YouTube |
+| Permissions video | its short cut, unlisted on YouTube: the table above, each permission at the moment it serves |
 | Test credentials | the reviewer's ProofTell account (in the review's details, never here) |
 | The demo's scenes | Filmed on 2027-01-02: `assets/walkthrough.mp4` (6 min 04 s) and the permissions cut, `assets/permissions.mp4` (2 min 36 s: scenes 1, 2, 5 and 6), both on the Mac alone (`*.mp4` is ignored here). 1 Install: the install page, its five permissions and four actions, the sub-account chosen. 2 Connect: ProofTell's page, the organization, Live; the card names the sub-account (`locations.readonly`). 3 A workflow: the email action added, its input the contact's email, an If / else on its result and on its error code, a test on a contact, the branch taken in the execution log. 4 An error: the same test on a contact with no email; the step answers with an error code and does not fail. 5 Check all contacts: the file made from the contacts (`contacts.readonly`), the checks chosen, the cost and what a save will fill (`locations/customFields.readonly`), the run. 6 Save the results: Write results (`locations/customFields.write`, `contacts.write`), a later save writing the same fields; in the CRM, ProofTell's fields on a contact. 7 Disconnect on the card; the workflow's step then answers with an error code. 8 Uninstall in the CRM's installed apps. Each scene is one short script run against the filming browser, tried off camera first, every word on screen read; the captions say "your CRM" or LeadConnector |
 | Notes (at most 500 characters) | ProofTell is a paid verification service: the app is free and needs a ProofTell account, whose prepaid balance pays each check; the test account has a balance. Connect the sub-account from Integrations in the ProofTell dashboard, or install from here and sign in. A sandbox connection returns simulated results at no cost. |
