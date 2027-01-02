@@ -9,17 +9,21 @@
   "appType": "standard",
   "basicInfo": {
     "name": "ProofTell",
-    "tagline": "",
-    "companyName": "",
+    "tagline": "Verify phone numbers, email addresses and IP addresses in your workflows, and score each contact's risk.",
+    "companyName": "Epic Grove Ltd",
     "contact": {
       "name": "",
       "email": ""
     },
-    "website": "",
+    "website": "https://prooftell.com",
     "category": "",
-    "subcategory": [],
+    "subcategory": [
+      "data management",
+      "workflow automation",
+      "lead generation"
+    ],
     "businessNiche": [],
-    "logoUrl": ""
+    "logoUrl": "https://msgsndr-private.storage.googleapis.com/marketplace/apps/6aedd79314f3ff12d05de224/6aa325c9-80a5-4d2b-8555-38c55c2c965c.png"
   },
   "listing": {
     "private": false,
@@ -32,8 +36,14 @@
   },
   "profiles": {
     "agency": {
-      "description": "",
-      "previewImageUrls": [],
+      "description": "ProofTell checks the people in your CRM.\n\nIn a workflow, four actions verify a contact's phone number, email address or IP address, or score the three together as one risk score from 0 to 100 with a verdict (allow, review, deny) and its reasons. Each answer comes back as the action's outputs, for a later step to save on the contact or an If/Else to act on: send a disposable email to review, text only the mobile numbers, stop a sign-up that comes from a Tor exit.\n\nTo clean the contacts you already have, Check all contacts, in the ProofTell dashboard, reads every contact of the sub-account that has a phone or an email into a ProofTell file. You choose the checks, see the cost before anything runs, run it, and save the results on each contact, in custom fields named ProofTell: the line type, the country, the email's result, the day of the check and more. A save updates the contacts it has a result for, so a workflow of yours that starts when a contact changes may run then.\n\nWhat it costs. The app is free to install. It needs a ProofTell account, and each check is paid from that account's prepaid balance, at the prices on prooftell.com; only a check that returns a result is charged. A sandbox connection is free: it returns simulated results for the documented test inputs, so a workflow can be built before it spends anything. Your CRM may charge its own fee for each execution of a marketplace action.\n\nWhat it reads and writes. Your contacts' phone numbers and email addresses, to check them, and the ProofTell custom fields on them, to save the results. The sub-account's custom fields, to create its own once and find them again. The sub-account's name, to show which one is connected. It creates no contact, deletes none, and changes no field but its own.",
+      "previewImageUrls": [
+        "https://msgsndr-private.storage.googleapis.com/marketplace/apps/6aedd79314f3ff12d05de224/ed2786d5-606d-4112-a041-db0a31a38a51.png",
+        "https://msgsndr-private.storage.googleapis.com/marketplace/apps/6aedd79314f3ff12d05de224/a3f15e39-11a1-4fcc-aedc-92ce52356a06.png",
+        "https://msgsndr-private.storage.googleapis.com/marketplace/apps/6aedd79314f3ff12d05de224/204db585-9604-4675-90e3-fb69ada26416.png",
+        "https://msgsndr-private.storage.googleapis.com/marketplace/apps/6aedd79314f3ff12d05de224/83f90ae1-fa25-49a5-a029-64a6953b176a.png",
+        "https://msgsndr-private.storage.googleapis.com/marketplace/apps/6aedd79314f3ff12d05de224/801a9f1c-45be-4af4-bc5b-d361cdb4cc44.png"
+      ],
       "previewVideoUrl": ""
     },
     "subAccount": {
@@ -67,12 +77,12 @@
     ]
   },
   "supportConfig": {
-    "supportEmail": "",
+    "supportEmail": "support@prooftell.com",
     "supportPhone": "",
-    "websiteUrl": "",
-    "documentationUrl": "",
-    "termsAndConditionsUrl": "",
-    "privacyPolicyUrl": "",
+    "websiteUrl": "https://prooftell.com",
+    "documentationUrl": "https://prooftell.com/integrations#sub-account",
+    "termsAndConditionsUrl": "https://prooftell.com/terms",
+    "privacyPolicyUrl": "https://prooftell.com/privacy",
     "supportedServices": []
   },
   "billing": {
